@@ -1,0 +1,40 @@
+{
+  "lockfileVersion": 1,
+  "configVersion": 0,
+  "workspaces": {
+    "": {
+      "dependencies": {
+        "@composer-asset/yiisoft--yii2": "file:./vendor/php-forge/composer-asset/yiisoft/yii2",
+        "@composer-asset/yiisoft--yii2-bootstrap5": "file:./vendor/php-forge/composer-asset/yiisoft/yii2-bootstrap5",
+        "bootstrap": "^5.3.8",
+        "bootstrap-icons": "^1.13.1",
+        "inputmask": "^5.0.9",
+        "jquery": "~3.6.4",
+        "jquery-pjax": "^2.0.1",
+        "punycode": "^1.4.1",
+        "yii2-pjax": "^2.0.8",
+      },
+    },
+  },
+  "packages": {
+    "@composer-asset/yiisoft--yii2": ["@composer-asset/yiisoft--yii2@file:vendor/php-forge/composer-asset/yiisoft/yii2", { "dependencies": { "inputmask": "^5.0.8", "jquery": "~3.6.4", "jquery-pjax": "^2.0.1", "punycode": "^1.4.0", "yii2-pjax": "^2.0.8" } }],
+
+    "@composer-asset/yiisoft--yii2-bootstrap5": ["@composer-asset/yiisoft--yii2-bootstrap5@file:vendor/php-forge/composer-asset/yiisoft/yii2-bootstrap5", { "dependencies": { "bootstrap": "^5.3.2" }, "devDependencies": { "bootstrap-icons": "^1.10.5" } }],
+
+    "@popperjs/core": ["@popperjs/core@2.11.8", "", {}, "sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A=="],
+
+    "bootstrap": ["bootstrap@5.3.8", "", { "peerDependencies": { "@popperjs/core": "^2.11.8" } }, "sha512-HP1SZDqaLDPwsNiqRqi5NcP0SSXciX2s9E+RyqJIIqGo+vJeN5AJVM98CXmW/Wux0nQ5L7jeWUdplCEf0Ee+tg=="],
+
+    "bootstrap-icons": ["bootstrap-icons@1.13.1", "", {}, "sha512-ijombt4v6bv5CLeXvRWKy7CuM3TRTuPEuGaGKvTV5cz65rQSY8RQ2JcHt6b90cBBAC7s8fsf2EkQDldzCoXUjw=="],
+
+    "inputmask": ["inputmask@5.0.9", "", {}, "sha512-s0lUfqcEbel+EQXtehXqwCJGShutgieOaIImFKC/r4reYNvX3foyrChl6LOEvaEgxEbesePIrw1Zi2jhZaDZbQ=="],
+
+    "jquery": ["jquery@3.6.4", "", {}, "sha512-v28EW9DWDFpzcD9O5iyJXg3R3+q+mET5JhnjJzQUZMHOv67bpSIHq81GEYpPNZHG+XXHsfSme3nxp/hndKEcsQ=="],
+
+    "jquery-pjax": ["jquery-pjax@2.0.1", "", {}, "sha512-xMSUMh5p0f0O2XMh13YbkS94NWuWkV9k+3ouECvVWb9Li6OCF7BVinotGwbUYDKYWA0PCoTq64dTYiJwmN6H6Q=="],
+
+    "punycode": ["punycode@1.4.1", "", {}, "sha512-jmYNElW7yvO7TV33CjSmvSiE2yco3bV2czu/OzDKdMNVZQWfxCblURLhf+47syQRBntjfLdd/H0egrzIG+oaFQ=="],
+
+    "yii2-pjax": ["yii2-pjax@2.0.8", "", {}, "sha512-3kEuUbXJABL4kHgrThb2uAN905FqkwSXul0hDnh53Hzgio9HbOdriFoKkji6EXVzFfDGUaji0UfR6jVEtWfZ3w=="],
+  }
+}
