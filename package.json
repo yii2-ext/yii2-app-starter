@@ -1,0 +1,18 @@
+{
+    "dependencies": {
+        "@composer-asset/yiisoft--yii2": "file:./vendor/php-forge/composer-asset/yiisoft/yii2",
+        "@composer-asset/yiisoft--yii2-bootstrap5": "file:./vendor/php-forge/composer-asset/yiisoft/yii2-bootstrap5",
+        "bootstrap": "^5.3.8",
+        "bootstrap-icons": "^1.13.1",
+        "inputmask": "^5.0.9",
+        "jquery": "~3.6.4",
+        "jquery-pjax": "^2.0.1",
+        "punycode": "^1.4.1",
+        "yii2-pjax": "^2.0.8"
+    },
+    "keywords": [
+        "php",
+        "framework"
+    ],
+    "license": "BSD-3-Clause"
+}
