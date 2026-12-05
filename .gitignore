@@ -37,3 +37,6 @@ tests/_support/_generated
 
 # assets folder
 public_html/assets
+
+# runtime
+/runtime/*
