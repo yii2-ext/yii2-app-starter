@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1); 
 
 /** @var yii\web\View $this */
 /** @var string $content */
@@ -9,10 +9,10 @@ use yii\bootstrap5\Breadcrumbs;
 use yii\bootstrap5\Html;
 use yii\bootstrap5\Nav;
 use yii\bootstrap5\NavBar;
-use kartik\icons\FontAwesomeAsset;
 
 
-FontAwesomeAsset::register($this);
+
+
 AppAsset::register($this);
 
 $this->registerCsrfMetaTags();
@@ -63,8 +63,8 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
 <footer id="footer" class="mt-auto py-3 bg-light">
     <div class="container"> 
         <div class="row text-muted">
-            <div class="col-md-6 text-center text-md-start">&copy; Sergey Mochalov <?= date('Y') ?></div>
-            <div class="col-md-6 text-center text-md-end"><?= Yii::powered() ?></div>
+            <div class="col-md-6 text-center text-md-start">&copy; Казанский федеральный университет <?= date('Y') ?></div>
+          
         </div>
     </div>
 </footer>

@@ -1,4 +1,4 @@
-<?php
+<?php declare(strict_types=1);
 
 use yii\helpers\Html;
 use bizley\quill\Quill;
@@ -22,11 +22,11 @@ use yii\bootstrap5\ActiveForm;
         ->textInput(['maxlength' => true]) ?>
 
     <?= $form->field($model, 'email')->textInput(['maxlength' => true]) ?>
-     
-    <?= $form->field($model, 'message')->widget(Quill::class, [
-        'localAssets' => true,
-        'theme' => 'snow',
-        'toolbarOptions' => [['bold', 'italic'], [['color' => ['blue', 'red', 'green']]]],
+
+    <?= $form->field($model, 'message')->textarea([
+        'rows' => 6,
+
+
     ]) ?>
     <div class="form-group">
         <?= Html::submitButton('Отправить', ['class' => 'btn btn-success']) ?>
