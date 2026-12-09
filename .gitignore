@@ -40,3 +40,9 @@ public_html/assets
 
 # runtime
 /runtime/*
+
+# pi agent session notes
+/.pi
+
+# vscode workspace settings
+.vscode/
