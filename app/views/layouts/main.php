@@ -42,8 +42,9 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
     echo Nav::widget([
         'options' => ['class' => 'navbar-nav'],
         'items' => [
-            ['label' => 'О проекте', 'url' => ['site/about']] ,
-            ['label' => 'Обращения', 'url' => ['guest-book/index']] 
+            ['label' => 'О проекте', 'url' => ['/site/about']],
+            ['label' => 'О сайте', 'url' => ['/pages/default/view', 'url' => 'about']],
+            ['label' => 'Обращения', 'url' => ['/guest-book/index']],
         ]
     ]);
     NavBar::end();

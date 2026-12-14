@@ -63,7 +63,15 @@ $config = [
         'db' => $db,
         'urlManager' => [
             'enablePrettyUrl' => true,
-            'showScriptName' => false
+            'showScriptName' => false,
+            'rules' => [
+                '' => 'guest-book/create',
+                'pages' => 'pages/default/index',
+                'pages/create' => 'pages/default/create',
+                'pages/<id:\d+>/edit' => 'pages/default/update',
+                'pages/<id:\d+>/delete' => 'pages/default/delete',
+                'page/<url:[a-zA-Z0-9\-_]+>' => 'pages/default/view',
+            ],
         ],
         'assetManager' => [
  
@@ -71,7 +79,13 @@ $config = [
     
         ],
     ],
-    'modules' => [],
+    'modules' => [
+        'pages' => [
+            'class' => \ZakharovAndrew\pages\Module::class,
+            'bootstrapVersion' => 5,
+            'showTitle' => true,
+        ],
+    ],
     'params' => $params,
 ];
 
