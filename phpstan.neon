@@ -1,0 +1,17 @@
+includes:
+    - vendor/yii2-extensions/phpstan/extension.neon
+
+parameters:
+    level: 5
+    paths:
+        - app
+    excludePaths:
+        analyseAndScan:
+            - app/runtime/*
+            - app/views/*
+            - app/modules/*/views/*
+    scanFiles:
+        - vendor/yiisoft/yii2/BaseYii.php
+        - vendor/yiisoft/yii2/Yii.php
+    yii2:
+        config_path: app/config/phpstan.php
