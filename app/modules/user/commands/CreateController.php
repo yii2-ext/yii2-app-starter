@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\modules\user\commands;
 
+use SensitiveParameter;
 use app\modules\user\models\User;
 use yii\console\Controller;
 use yii\console\ExitCode;
@@ -28,7 +29,7 @@ class CreateController extends Controller
         return array_merge(parent::options($actionID), ['role']);
     }
 
-    public function actionIndex(string $username, string $email, string $password): int
+    public function actionIndex(string $username, string $email, #[SensitiveParameter] string $password): int
     {
         $user = new User();
         $user->username = $username;

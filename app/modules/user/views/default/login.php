@@ -29,9 +29,18 @@ $this->params['breadcrumbs'][] = $this->title;
                 ],
             ]); ?>
 
-            <?= $form->field($model, 'username')->textInput(['autofocus' => true]) ?>
+            <?php if ($model->hasErrors()) : ?>
+                <div class="alert alert-danger" role="alert" tabindex="-1" autofocus>
+                    <?= Html::ul($model->getErrorSummary(false), ['class' => 'mb-0']) ?>
+                </div>
+            <?php endif; ?>
 
-            <?= $form->field($model, 'password')->passwordInput() ?>
+            <?= $form->field($model, 'username')->textInput([
+                'autocomplete' => 'username',
+                'autofocus' => !$model->hasErrors(),
+            ]) ?>
+
+            <?= $form->field($model, 'password')->passwordInput(['autocomplete' => 'current-password']) ?>
 
             <?= $form->field($model, 'rememberMe')->checkbox([
                 'label' => Yii::t('app', 'Remember Me'),

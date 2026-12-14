@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace app\modules\user\models;
 
+use SensitiveParameter;
 use Yii;
 use yii\base\NotSupportedException;
 use yii\behaviors\TimestampBehavior;
@@ -33,6 +34,11 @@ class User extends ActiveRecord implements IdentityInterface
 
     public const ROLE_USER = 'user';
     public const ROLE_ADMIN = 'admin';
+
+    private const string DUMMY_HASH_ARGON2ID
+        = '$argon2id$v=19$m=65536,t=4,p=1$U1lMSVBHRHh4S2RzM1J1VA$1dO5dzp5iTipp2oo8PseLV2FlPLZT31yymorBPINLNU';
+
+    private const string DUMMY_HASH_BCRYPT = '$2y$12$hl6pmh5AbDjZCSKiVruTz.Kg8daYqzybfzblC.QQCF9c4YWTSt1Oq';
 
     public static function tableName(): string
     {
@@ -121,14 +127,35 @@ class User extends ActiveRecord implements IdentityInterface
         return $this->getAuthKey() === $authKey;
     }
 
-    public function validatePassword(string $password): bool
+    public function validatePassword(#[SensitiveParameter] string $password): bool
     {
-        return Yii::$app->security->validatePassword($password, (string) $this->password_hash);
+        // Security::validatePassword() accepts bcrypt hashes only.
+        return password_verify($password, (string) $this->password_hash);
     }
 
-    public function setPassword(string $password): void
+    public function setPassword(#[SensitiveParameter] string $password): void
     {
-        $this->password_hash = Yii::$app->security->generatePasswordHash($password);
+        $this->password_hash = password_hash($password, self::passwordAlgorithm());
+    }
+
+    /**
+     * Checks a password for a username that has no account and always rejects it.
+     *
+     * Without it an unknown username is answered faster than a wrong password, because no hash is verified.
+     * The response time then shows which usernames exist.
+     */
+    public static function verifyPasswordAgainstDummyHash(#[SensitiveParameter] string $password): bool
+    {
+        $hash = self::passwordAlgorithm() === PASSWORD_ARGON2ID
+            ? self::DUMMY_HASH_ARGON2ID
+            : self::DUMMY_HASH_BCRYPT;
+
+        return password_verify($password, $hash);
+    }
+
+    private static function passwordAlgorithm(): string
+    {
+        return in_array('argon2id', password_algos(), true) ? PASSWORD_ARGON2ID : PASSWORD_DEFAULT;
     }
 
     public function generateAuthKey(): void

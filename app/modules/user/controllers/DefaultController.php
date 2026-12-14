@@ -27,6 +27,17 @@ class DefaultController extends Controller
         ];
     }
 
+    public function beforeAction($action): bool
+    {
+        if (!parent::beforeAction($action)) {
+            return false;
+        }
+
+        Yii::$app->response->headers->set('Cache-Control', 'no-store, no-cache, must-revalidate');
+
+        return true;
+    }
+
     public function actionLogin(): string|Response
     {
         if (!Yii::$app->user->isGuest) {
