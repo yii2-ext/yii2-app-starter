@@ -40,7 +40,8 @@
         },
         "process-timeout": 3600,
         "foxy": {
-            "manager": "npm"
+            "manager": "pnpm",
+            "manager-bin": "php asset-manager.php"
         }
     },
     "provide": {

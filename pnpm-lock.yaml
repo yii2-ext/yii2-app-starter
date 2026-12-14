@@ -1,0 +1,105 @@
+lockfileVersion: '9.0'
+
+settings:
+  autoInstallPeers: true
+  excludeLinksFromLockfile: false
+
+importers:
+
+  .:
+    dependencies:
+      '@composer-asset/yiisoft--yii2':
+        specifier: file:./vendor/php-forge/composer-asset/yiisoft/yii2
+        version: file:vendor/php-forge/composer-asset/yiisoft/yii2
+      '@composer-asset/yiisoft--yii2-bootstrap5':
+        specifier: file:./vendor/php-forge/composer-asset/yiisoft/yii2-bootstrap5
+        version: file:vendor/php-forge/composer-asset/yiisoft/yii2-bootstrap5(@popperjs/core@2.11.8)
+      bootstrap:
+        specifier: ^5.3.8
+        version: 5.3.8(@popperjs/core@2.11.8)
+      bootstrap-icons:
+        specifier: ^1.13.1
+        version: 1.13.1
+      inputmask:
+        specifier: ^5.0.9
+        version: 5.0.9
+      jquery:
+        specifier: ~3.6.4
+        version: 3.6.4
+      jquery-pjax:
+        specifier: ^2.0.1
+        version: 2.0.1
+      punycode:
+        specifier: ^1.4.1
+        version: 1.4.1
+      yii2-pjax:
+        specifier: ^2.0.8
+        version: 2.0.8
+
+packages:
+
+  '@composer-asset/yiisoft--yii2-bootstrap5@file:vendor/php-forge/composer-asset/yiisoft/yii2-bootstrap5':
+    resolution: {directory: vendor/php-forge/composer-asset/yiisoft/yii2-bootstrap5, type: directory}
+
+  '@composer-asset/yiisoft--yii2@file:vendor/php-forge/composer-asset/yiisoft/yii2':
+    resolution: {directory: vendor/php-forge/composer-asset/yiisoft/yii2, type: directory}
+
+  '@popperjs/core@2.11.8':
+    resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
+
+  bootstrap-icons@1.13.1:
+    resolution: {integrity: sha512-ijombt4v6bv5CLeXvRWKy7CuM3TRTuPEuGaGKvTV5cz65rQSY8RQ2JcHt6b90cBBAC7s8fsf2EkQDldzCoXUjw==}
+
+  bootstrap@5.3.8:
+    resolution: {integrity: sha512-HP1SZDqaLDPwsNiqRqi5NcP0SSXciX2s9E+RyqJIIqGo+vJeN5AJVM98CXmW/Wux0nQ5L7jeWUdplCEf0Ee+tg==}
+    peerDependencies:
+      '@popperjs/core': ^2.11.8
+
+  inputmask@5.0.9:
+    resolution: {integrity: sha512-s0lUfqcEbel+EQXtehXqwCJGShutgieOaIImFKC/r4reYNvX3foyrChl6LOEvaEgxEbesePIrw1Zi2jhZaDZbQ==}
+
+  jquery-pjax@2.0.1:
+    resolution: {integrity: sha512-xMSUMh5p0f0O2XMh13YbkS94NWuWkV9k+3ouECvVWb9Li6OCF7BVinotGwbUYDKYWA0PCoTq64dTYiJwmN6H6Q==}
+
+  jquery@3.6.4:
+    resolution: {integrity: sha512-v28EW9DWDFpzcD9O5iyJXg3R3+q+mET5JhnjJzQUZMHOv67bpSIHq81GEYpPNZHG+XXHsfSme3nxp/hndKEcsQ==}
+
+  punycode@1.4.1:
+    resolution: {integrity: sha512-jmYNElW7yvO7TV33CjSmvSiE2yco3bV2czu/OzDKdMNVZQWfxCblURLhf+47syQRBntjfLdd/H0egrzIG+oaFQ==}
+
+  yii2-pjax@2.0.8:
+    resolution: {integrity: sha512-3kEuUbXJABL4kHgrThb2uAN905FqkwSXul0hDnh53Hzgio9HbOdriFoKkji6EXVzFfDGUaji0UfR6jVEtWfZ3w==}
+
+snapshots:
+
+  '@composer-asset/yiisoft--yii2-bootstrap5@file:vendor/php-forge/composer-asset/yiisoft/yii2-bootstrap5(@popperjs/core@2.11.8)':
+    dependencies:
+      bootstrap: 5.3.8(@popperjs/core@2.11.8)
+    transitivePeerDependencies:
+      - '@popperjs/core'
+
+  '@composer-asset/yiisoft--yii2@file:vendor/php-forge/composer-asset/yiisoft/yii2':
+    dependencies:
+      inputmask: 5.0.9
+      jquery: 3.6.4
+      jquery-pjax: 2.0.1
+      punycode: 1.4.1
+      yii2-pjax: 2.0.8
+
+  '@popperjs/core@2.11.8': {}
+
+  bootstrap-icons@1.13.1: {}
+
+  bootstrap@5.3.8(@popperjs/core@2.11.8):
+    dependencies:
+      '@popperjs/core': 2.11.8
+
+  inputmask@5.0.9: {}
+
+  jquery-pjax@2.0.1: {}
+
+  jquery@3.6.4: {}
+
+  punycode@1.4.1: {}
+
+  yii2-pjax@2.0.8: {}
