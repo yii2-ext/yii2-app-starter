@@ -3,7 +3,7 @@
 /** @var yii\web\View $this */
 /** @var yii\bootstrap5\ActiveForm $form */
 
-/** @var app\models\LoginForm $model */
+/** @var \app\modules\user\models\LoginForm $model */
 
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
@@ -46,13 +46,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <?php ActiveForm::end(); ?>
 
             <div style="color:#999;">
-                <?= Yii::t('app', 'You may login with {admin} or {demo}.', [
-                    'admin' => '<strong>admin/admin</strong>',
-                    'demo' => '<strong>demo/demo</strong>',
-                ]) ?><br>
-                <?= Yii::t('app', 'To modify the username/password, please check out the code {code}.', [
-                    'code' => '<code>app\models\User::$users</code>',
-                ]) ?>
+                <?= Yii::t('app', 'Use the account provided by the administrator.') ?>
             </div>
 
         </div>

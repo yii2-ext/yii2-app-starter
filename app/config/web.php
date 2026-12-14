@@ -31,9 +31,9 @@ $config = [
             'class' => 'yii\caching\FileCache',
         ],
         'user' => [
-            'identityClass' => 'app\models\User',
+            'identityClass' => 'app\modules\user\models\User',
             'enableAutoLogin' => true,
-            "loginUrl" => ["site/login"]
+            'loginUrl' => ['/user/default/login'],
         ],
         'errorHandler' => [
             'errorAction' => 'site/error',
@@ -66,6 +66,8 @@ $config = [
             'showScriptName' => false,
             'rules' => [
                 '' => 'guest-book/create',
+                'login' => 'user/default/login',
+                'logout' => 'user/default/logout',
                 'pages' => 'pages/default/index',
                 'pages/create' => 'pages/default/create',
                 'pages/<id:\d+>/edit' => 'pages/default/update',
@@ -80,6 +82,9 @@ $config = [
         ],
     ],
     'modules' => [
+        'user' => [
+            'class' => \app\modules\user\Module::class,
+        ],
         'pages' => [
             'class' => \ZakharovAndrew\pages\Module::class,
             'bootstrapVersion' => 5,

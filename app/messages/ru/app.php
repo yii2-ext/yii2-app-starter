@@ -28,7 +28,6 @@ return [
     'Password' => 'Пароль',
     'Please fill out the following fields to login:' => 'Заполните следующие поля для входа:',
     'Remember Me' => 'Запомнить меня',
-    'To modify the username/password, please check out the code {code}.' => 'Чтобы изменить логин/пароль, откройте код {code}.',
+    'Use the account provided by the administrator.' => 'Используйте учётную запись, предоставленную администратором.',
     'Username' => 'Логин',
-    'You may login with {admin} or {demo}.' => 'Вы можете войти как {admin} или {demo}.',
 ];

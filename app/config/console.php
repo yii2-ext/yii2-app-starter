@@ -33,8 +33,15 @@ $config = [
             'class' => 'yii\console\controllers\MigrateController',
             'migrationPath' => [
                 '@app/migrations',
+                '@app/modules/user/migrations',
                 '@vendor/zakharov-andrew/yii2-pages/migrations',
             ],
+        ],
+    ],
+    'modules' => [
+        'user' => [
+            'class' => \app\modules\user\Module::class,
+            'controllerNamespace' => 'app\modules\user\commands',
         ],
     ],
     'params' => $params,

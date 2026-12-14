@@ -39,13 +39,24 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         'brandUrl' => Yii::$app->homeUrl,
         'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top']
     ]);
+    $menuItems = [
+        ['label' => 'О проекте', 'url' => ['/site/about']],
+        ['label' => 'О сайте', 'url' => ['/pages/default/view', 'url' => 'about']],
+        ['label' => 'Обращения', 'url' => ['/guest-book/index']],
+    ];
+    if (Yii::$app->user->isGuest) {
+        $menuItems[] = ['label' => 'Вход', 'url' => ['/user/default/login']];
+    } else {
+        $menuItems[] = [
+            'label' => 'Выход (' . Yii::$app->user->identity->username . ')',
+            'url' => ['/user/default/logout'],
+            'linkOptions' => ['data-method' => 'post'],
+        ];
+    }
+
     echo Nav::widget([
         'options' => ['class' => 'navbar-nav'],
-        'items' => [
-            ['label' => 'О проекте', 'url' => ['/site/about']],
-            ['label' => 'О сайте', 'url' => ['/pages/default/view', 'url' => 'about']],
-            ['label' => 'Обращения', 'url' => ['/guest-book/index']],
-        ]
+        'items' => $menuItems,
     ]);
     NavBar::end();
     ?>
