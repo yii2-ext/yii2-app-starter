@@ -1,8 +1,9 @@
 <?php declare(strict_types=1);
 
 use yii\helpers\Html;
-use bizley\quill\Quill;
 use yii\bootstrap5\ActiveForm;
+use yii2\extensions\filepond\FilePond;
+use yii2\extensions\timepicker\TimePicker;
 
 
 /** @var yii\web\View $this */
@@ -12,7 +13,7 @@ use yii\bootstrap5\ActiveForm;
 
 <div class="guestbook-form">
 
-    <?php $form = ActiveForm::begin(); ?>
+    <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
 
     <?= $form->field(
         $model,
@@ -28,6 +29,24 @@ use yii\bootstrap5\ActiveForm;
 
 
     ]) ?>
+
+    <?= $form->field($model, 'time')->widget(TimePicker::class, [
+        'options' => ['placeholder' => 'ЧЧ:ММ (08:00–18:00)'],
+        'addon' => '<i class="bi bi-clock" aria-hidden="true"></i>',
+        'pluginOptions' => [
+            'timeFormat' => 'HH:mm',
+            'showSeconds' => false,
+            'showMeridian' => false,
+            'upArrowStyle' => 'bi bi-chevron-up',
+            'downArrowStyle' => 'bi bi-chevron-down',
+        ],
+    ]) ?>
+
+    <?= $form->field($model, 'fileUpload')->widget(FilePond::class, [
+        'maxFiles' => 1,
+        'maxFileSize' => '5MiB',
+    ]) ?>
+
     <div class="form-group">
         <?= Html::submitButton('Отправить', ['class' => 'btn btn-success']) ?>
     </div>

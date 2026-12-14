@@ -8,6 +8,7 @@ use app\models\db\Guestbook;
 use yii\filters\AccessControl;
 use app\models\db\GuestbookSearch;
 use yii\web\NotFoundHttpException;
+use yii\web\UploadedFile;
 
 /**
  * GuestBookController implements the CRUD actions for Guestbook model.
@@ -32,7 +33,7 @@ class GuestBookController extends Controller
             [
                 'access' => [
                     'class' => AccessControl::className(),
-                    'only' => ['index', 'view', 'update', 'delete'],
+                    'only' => ['index', 'view', 'update', 'delete', 'download'],
                     'rules' => [
                         [
                             'allow' => true,
@@ -74,6 +75,26 @@ class GuestBookController extends Controller
     }
 
     /**
+     * Serves the file uploaded with a guestbook entry.
+     *
+     * @param int $id ID
+     * @return \yii\web\Response
+     * @throws NotFoundHttpException if the model or its file cannot be found
+     */
+    public function actionDownload($id): \yii\web\Response
+    {
+        $model = $this->findModel($id);
+
+        $path = $model->file !== null ? \Yii::getAlias('@app/storage/uploads') . '/' . $model->file : null;
+
+        if ($path === null || !is_file($path)) {
+            throw new NotFoundHttpException('File not found.');
+        }
+
+        return \Yii::$app->response->sendFile($path, basename($model->file));
+    }
+
+    /**
      * Creates a new Guestbook model.
      * If creation is successful, the browser will be redirected to the 'view' page.
      * @return string|\yii\web\Response
@@ -83,8 +104,9 @@ class GuestBookController extends Controller
         $model = new Guestbook();
 
         if ($this->request->isPost) {
+            $model->fileUpload = UploadedFile::getInstance($model, 'fileUpload');
+
             if ($model->load($this->request->post()) && $model->save()) {
-              
                 \Yii::$app->session->setFlash('success', 'Спасибо за обращение мы с вами свяжемся');
                 return $this->refresh();
             }
@@ -108,8 +130,12 @@ class GuestBookController extends Controller
     {
         $model = $this->findModel($id);
 
-        if ($this->request->isPost && $model->load($this->request->post()) && $model->save()) {
-            return $this->redirect(['view', 'id' => $model->id]);
+        if ($this->request->isPost) {
+            $model->fileUpload = UploadedFile::getInstance($model, 'fileUpload');
+
+            if ($model->load($this->request->post()) && $model->save()) {
+                return $this->redirect(['view', 'id' => $model->id]);
+            }
         }
 
         return $this->render('update', [

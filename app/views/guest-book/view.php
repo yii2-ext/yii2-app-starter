@@ -33,6 +33,14 @@ $this->params['breadcrumbs'][] = $this->title;
             'name',
             'email:email',
             'message:ntext',
+            'time',
+            [
+                'label' => 'Файл',
+                'format' => 'raw',
+                'value' => static fn($model) => $model->file !== null
+                    ? Html::a(Html::encode($model->file), ['download', 'id' => $model->id])
+                    : '—',
+            ],
             'created_at',
         ],
     ]) ?>
