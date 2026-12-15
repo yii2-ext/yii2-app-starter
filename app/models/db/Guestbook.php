@@ -73,6 +73,7 @@ class Guestbook extends AbstractActiveRecord
             'file' => 'Файл',
             'fileUpload' => 'Файл',
             'created_at' => 'Создано',
+            'updated_at' => 'Обновлено',
         ];
     }
 

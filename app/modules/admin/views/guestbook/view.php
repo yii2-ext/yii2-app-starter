@@ -27,6 +27,7 @@ $this->params['breadcrumbs'][] = $this->title;
 
     <?= DetailView::widget([
         'model' => $model,
+        'template' => "<tr>\n<th style=\"width: 200px;\">{label}</th>\n<td>{value}</td>\n</tr>",
         'attributes' => [
             'id',
             'name',
