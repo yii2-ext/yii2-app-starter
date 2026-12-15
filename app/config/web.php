@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
 
+use app\modules\admin\Module as AdminModule;
 use app\modules\user\Module;
 use yii\helpers\ArrayHelper;
 use yii\symfonymailer\Mailer;
@@ -93,6 +94,9 @@ $config = [
                 'pages/<id:\d+>/edit' => 'pages/default/update',
                 'pages/<id:\d+>/delete' => 'pages/default/delete',
                 'page/<url:[a-zA-Z0-9\-_]+>' => 'pages/default/view',
+                'admin' => 'admin/page/index',
+                'admin/page/<id:\d+>/edit' => 'admin/page/update',
+                'admin/guest-book/<id:\d+>/edit' => 'admin/guestbook/update',
             ],
         ],
         'assetManager' => [
@@ -110,6 +114,9 @@ $config = [
             'class' => \ZakharovAndrew\pages\Module::class,
             'bootstrapVersion' => 5,
             'showTitle' => true,
+        ],
+        'admin' => [
+            'class' => AdminModule::class,
         ],
     ],
     'params' => $params,

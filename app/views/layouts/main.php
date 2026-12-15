@@ -44,6 +44,10 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         ['label' => 'О сайте', 'url' => ['/pages/default/view', 'url' => 'about']],
         ['label' => 'Обращения', 'url' => ['/guest-book/index']],
     ];
+    $identity = Yii::$app->user->identity;
+    if ($identity instanceof \app\modules\user\models\User && $identity->hasRole(\app\modules\user\models\User::ROLE_ADMIN)) {
+        $menuItems[] = ['label' => 'Админка', 'url' => ['/admin']];
+    }
     if (Yii::$app->user->isGuest) {
         $menuItems[] = ['label' => 'Вход', 'url' => ['/user/default/login']];
     } else {

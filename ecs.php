@@ -22,6 +22,7 @@ return $ecsConfigBuilder
         // Views and mail templates mix PHP with markup, their indentation is owned by HTML.
         __DIR__ . '/app/views',
         __DIR__ . '/app/modules/user/views',
+        __DIR__ . '/app/modules/admin/views',
         __DIR__ . '/app/mail',
         // Alphabetical member order breaks the reading order of a model: finders, then lifecycle, then helpers.
         \PhpCsFixer\Fixer\ClassNotation\OrderedClassElementsFixer::class,

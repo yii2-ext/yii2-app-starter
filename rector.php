@@ -24,6 +24,7 @@ return static function (RectorConfig $rectorConfig): void {
         // Views and mail templates mix PHP with markup.
         __DIR__ . '/app/views',
         __DIR__ . '/app/modules/user/views',
+        __DIR__ . '/app/modules/admin/views',
         __DIR__ . '/app/mail',
     ]);
 };
