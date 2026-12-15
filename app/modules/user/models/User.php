@@ -18,6 +18,7 @@ use yii\web\IdentityInterface;
  * @property string $username
  * @property string $password_hash
  * @property string|null $password_reset_token
+ * @property string|null $verification_token
  * @property string $email
  * @property string $auth_key
  * @property string $role
@@ -83,9 +84,51 @@ class User extends ActiveRecord implements IdentityInterface
         throw new NotSupportedException('"findIdentityByAccessToken" is not implemented.');
     }
 
+    /**
+     * Finds an active account by username.
+     *
+     * The finders below wrap their queries in {@see withoutQueryLogging()}, because the condition values
+     * are personal data or credentials that must not reach the query log.
+     */
     public static function findByUsername(string $username): self|null
     {
-        return static::findOne(['username' => $username, 'status' => self::STATUS_ACTIVE]);
+        return self::withoutQueryLogging(
+            static fn (): self|null => static::findOne(['username' => $username, 'status' => self::STATUS_ACTIVE]),
+        );
+    }
+
+    /**
+     * Finds an active account by email address, used by the password reset request.
+     */
+    public static function findByEmail(string $email): self|null
+    {
+        return self::withoutQueryLogging(
+            static fn (): self|null => static::findOne(['email' => $email, 'status' => self::STATUS_ACTIVE]),
+        );
+    }
+
+    /**
+     * Finds any account by email address, active or not, used to answer signup attempts the same way.
+     */
+    public static function findByAnyEmail(string $email): self|null
+    {
+        return self::withoutQueryLogging(
+            static fn (): self|null => static::findOne(['email' => $email]),
+        );
+    }
+
+    /**
+     * Finds an account by the email confirmation token, including inactive accounts.
+     */
+    public static function findByVerificationToken(string $token): self|null
+    {
+        if ($token === '') {
+            return null;
+        }
+
+        return self::withoutQueryLogging(
+            static fn (): self|null => static::findOne(['verification_token' => $token]),
+        );
     }
 
     public static function findByPasswordResetToken(string $token): self|null
@@ -94,10 +137,12 @@ class User extends ActiveRecord implements IdentityInterface
             return null;
         }
 
-        return static::findOne([
-            'password_reset_token' => $token,
-            'status' => self::STATUS_ACTIVE,
-        ]);
+        return self::withoutQueryLogging(
+            static fn (): self|null => static::findOne([
+                'password_reset_token' => $token,
+                'status' => self::STATUS_ACTIVE,
+            ]),
+        );
     }
 
     public static function isPasswordResetTokenValid(string|null $token): bool
@@ -173,8 +218,64 @@ class User extends ActiveRecord implements IdentityInterface
         $this->password_reset_token = null;
     }
 
+    public function generateVerificationToken(): void
+    {
+        $this->verification_token = Yii::$app->security->generateRandomString() . '_' . time();
+    }
+
+    public function removeVerificationToken(): void
+    {
+        $this->verification_token = null;
+    }
+
+    /**
+     * Checks whether the stored hash uses an algorithm older than the current one.
+     *
+     * Accounts created before the move to Argon2id keep their bcrypt hashes until the next successful login.
+     */
+    public function needsPasswordRehash(): bool
+    {
+        $info = password_get_info((string) $this->password_hash);
+
+        return $info['algoName'] !== 'argon2id' && self::passwordAlgorithm() === PASSWORD_ARGON2ID;
+    }
+
+    /**
+     * Activates an account after the owner follows the confirmation link.
+     */
+    public function activate(): bool
+    {
+        $this->status = self::STATUS_ACTIVE;
+        $this->removeVerificationToken();
+
+        return $this->save(false);
+    }
+
     public function hasRole(string $role): bool
     {
         return $this->role === $role;
+    }
+
+    /**
+     * Runs a callback with SQL logging off, so password hashes and email addresses never reach the query log.
+     *
+     * @template T
+     * @param callable(): T $callback
+     * @return T
+     */
+    public static function withoutQueryLogging(callable $callback): mixed
+    {
+        $db = static::getDb();
+        $logging = $db->enableLogging;
+        $profiling = $db->enableProfiling;
+        $db->enableLogging = false;
+        $db->enableProfiling = false;
+
+        try {
+            return $callback();
+        } finally {
+            $db->enableLogging = $logging;
+            $db->enableProfiling = $profiling;
+        }
     }
 }

@@ -30,6 +30,12 @@ $config = [
         'cache' => [
             'class' => 'yii\caching\FileCache',
         ],
+        'mailer' => [
+            'class' => \yii\symfonymailer\Mailer::class,
+            'viewPath' => '@app/mail',
+            // In debug mode the letters are written to @runtime/mail instead of being sent.
+            'useFileTransport' => YII_DEBUG,
+        ],
         'user' => [
             'identityClass' => 'app\modules\user\models\User',
             'enableAutoLogin' => true,
@@ -57,6 +63,8 @@ $config = [
                 [
                     'class' => 'yii\log\FileTarget',
                     'levels' => ['error', 'warning'],
+                    // Request bodies and cookies carry passwords, session ids and reset tokens.
+                    'logVars' => [],
                 ],
             ],
         ],
@@ -71,6 +79,11 @@ $config = [
                 'guest-book/download/<id:\d+>' => 'guest-book/download',
                 'login' => 'user/default/login',
                 'logout' => 'user/default/logout',
+                'signup' => 'user/signup/index',
+                'signup/sent' => 'user/signup/sent',
+                'signup/confirm' => 'user/signup/confirm',
+                'password-reset-request' => 'user/password-reset/request',
+                'password-reset' => 'user/password-reset/reset',
                 'pages' => 'pages/default/index',
                 'pages/create' => 'pages/default/create',
                 'pages/<id:\d+>/edit' => 'pages/default/update',
@@ -87,6 +100,7 @@ $config = [
     'modules' => [
         'user' => [
             'class' => \app\modules\user\Module::class,
+            'enableRegistration' => true,
         ],
         'pages' => [
             'class' => \ZakharovAndrew\pages\Module::class,

@@ -6,4 +6,5 @@ return [
     'senderName' => 'Project Name',
     'bsVersion' => '5.x',
     'user.passwordResetTokenExpire' => 3600,
+    'user.passwordMinLength' => 8,
 ];

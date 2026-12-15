@@ -54,8 +54,15 @@ $this->params['breadcrumbs'][] = $this->title;
 
             <?php ActiveForm::end(); ?>
 
-            <div style="color:#999;">
-                <?= Yii::t('app', 'Use the account provided by the administrator.') ?>
+            <?php $userModule = Yii::$app->getModule('user'); ?>
+            <?php $registrationEnabled = $userModule instanceof \app\modules\user\Module && $userModule->enableRegistration; ?>
+
+            <div class="mt-3">
+                <?= Html::a(Yii::t('app', 'Forgot your password?'), ['/user/password-reset/request']) ?>
+                <?php if ($registrationEnabled) : ?>
+                    <br>
+                    <?= Html::a(Yii::t('app', 'Signup'), ['/user/signup/index']) ?>
+                <?php endif; ?>
             </div>
 
         </div>

@@ -55,6 +55,12 @@ class LoginForm extends Model
                 return false;
             }
 
+            if ($user->needsPasswordRehash()) {
+                // The password is already verified, only the stored hash is upgraded to the current algorithm.
+                $user->setPassword($this->password);
+                User::withoutQueryLogging(static fn (): bool => $user->save(false));
+            }
+
             return Yii::$app->user->login($user, $this->rememberMe ? 3600 * 24 * 30 : 0);
         }
 
