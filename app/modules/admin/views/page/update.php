@@ -1,10 +1,9 @@
 <?php declare(strict_types=1);
 
-use app\modules\admin\models\Page;
 use yii\bootstrap5\Html;
 
 /** @var yii\web\View $this */
-/** @var Page $model */
+/** @var app\modules\admin\models\Page $model */
 
 $this->title = 'Правка страницы';
 $this->params['breadcrumbs'][] = ['label' => 'Админка', 'url' => ['/admin']];
@@ -12,7 +11,16 @@ $this->params['breadcrumbs'][] = ['label' => 'Страницы', 'url' => ['inde
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
-<div class="page-update">
-    <h1 class="h3 mb-3"><?= Html::encode($this->title) ?></h1>
-    <?= $this->render('_form', ['model' => $model]) ?>
+<div class="admin-page-head">
+    <div>
+        <div class="admin-kicker">Управление · Контент</div>
+        <h1 class="admin-title">Правка страницы</h1>
+    </div>
+    <div><?= Html::a('К списку', ['index'], ['class' => 'btn btn-outline-secondary']) ?></div>
+</div>
+
+<div class="card">
+    <div class="card-body">
+        <?= $this->render('_form', ['model' => $model]) ?>
+    </div>
 </div>

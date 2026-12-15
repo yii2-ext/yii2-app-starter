@@ -15,54 +15,62 @@ $this->params['breadcrumbs'][] = ['label' => 'Админка', 'url' => ['/admin
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
-<div class="guestbook-index">
-    <h1 class="h3 mb-3"><?= Html::encode($this->title) ?></h1>
+<div class="admin-page-head">
+    <div>
+        <div class="admin-kicker">Управление · Обращения</div>
+        <h1 class="admin-title">Обращения</h1>
+        <p class="admin-lead">Сообщения, оставленные посетителями в интернет-приемной.</p>
+    </div>
+</div>
 
-    <?= GridView::widget([
-        'dataProvider' => $dataProvider,
-        'filterModel' => $searchModel,
-        'tableOptions' => ['class' => 'table table-striped align-middle'],
-        'columns' => [
-            ['class' => SerialColumn::class, 'header' => '№'],
-            'name',
-            'email:email',
-            [
-                'attribute' => 'message',
-                'format' => 'html',
-                'value' => static fn (Guestbook $m): string => Html::encode(mb_strimwidth((string) $m->message, 0, 60, '…')),
-            ],
-            'created_at:datetime',
-            [
-                'class' => ActionColumn::class,
-                'template' => '{view} {update} {delete}',
-                'buttons' => [
-                    'view' => function ($url, $model) {
-                        return Html::a(
-                            Html::tag('i', '', ['class' => 'bi bi-eye']),
-                            ['/admin/guestbook/view', 'id' => $model->id],
-                            ['class' => 'btn btn-sm btn-outline-secondary', 'title' => 'Просмотр']
-                        );
-                    },
-                    'update' => function ($url, $model) {
-                        return Html::a(
-                            Html::tag('i', '', ['class' => 'bi bi-pencil']),
-                            ['/admin/guestbook/update', 'id' => $model->id],
-                            ['class' => 'btn btn-sm btn-outline-success', 'title' => 'Изменить']
-                        );
-                    },
-                    'delete' => function ($url, $model) {
-                        return Html::a(
-                            Html::tag('i', '', ['class' => 'bi bi-trash']),
-                            ['/admin/guestbook/delete', 'id' => $model->id],
-                            [
-                                'class' => 'btn btn-sm btn-outline-danger',
-                                'title' => 'Удалить',
-                                'data' => ['confirm' => 'Удалить обращение?', 'method' => 'post'],
-                            ]
-                        );
-                    },
+<div class="card">
+    <div class="card-body">
+        <?= GridView::widget([
+            'dataProvider' => $dataProvider,
+            'filterModel' => $searchModel,
+            'tableOptions' => ['class' => 'table align-middle'],
+            'columns' => [
+                ['class' => SerialColumn::class, 'header' => '№'],
+                'name',
+                'email:email',
+                [
+                    'attribute' => 'message',
+                    'format' => 'raw',
+                    'value' => static fn (Guestbook $m): string => Html::encode(mb_strimwidth((string) $m->message, 0, 60, '…')),
+                ],
+                'created_at:datetime',
+                [
+                    'class' => ActionColumn::class,
+                    'template' => '{view} {update} {delete}',
+                    'buttons' => [
+                        'view' => function ($url, $model) {
+                            return Html::a(
+                                Html::tag('i', '', ['class' => 'bi bi-eye']),
+                                ['/admin/guestbook/view', 'id' => $model->id],
+                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => 'Просмотр']
+                            );
+                        },
+                        'update' => function ($url, $model) {
+                            return Html::a(
+                                Html::tag('i', '', ['class' => 'bi bi-pencil']),
+                                ['/admin/guestbook/update', 'id' => $model->id],
+                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => 'Изменить']
+                            );
+                        },
+                        'delete' => function ($url, $model) {
+                            return Html::a(
+                                Html::tag('i', '', ['class' => 'bi bi-trash']),
+                                ['/admin/guestbook/delete', 'id' => $model->id],
+                                [
+                                    'class' => 'btn btn-sm btn-outline-danger',
+                                    'title' => 'Удалить',
+                                    'data' => ['confirm' => 'Удалить обращение?', 'method' => 'post'],
+                                ]
+                            );
+                        },
+                    ],
                 ],
             ],
-        ],
-    ]) ?>
+        ]) ?>
+    </div>
 </div>

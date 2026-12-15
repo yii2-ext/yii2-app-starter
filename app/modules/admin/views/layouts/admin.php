@@ -3,19 +3,19 @@
 /** @var yii\web\View $this */
 /** @var string $content */
 
-use app\assets\AppAsset;
+use app\assets\AdminAsset;
 use app\modules\user\models\User;
 use app\widgets\Alert;
 use yii\bootstrap5\Html;
-use yii\bootstrap5\Nav;
-use yii\bootstrap5\NavBar;
 
-AppAsset::register($this);
+AdminAsset::register($this);
 
 $this->registerCsrfMetaTags();
-$this->registerMetaTag(['charset' => Yii::$app->charset], 'charset');
-$this->registerMetaTag(['name' => 'viewport', 'content' => 'width=device-width, initial-scale=1, shrink-to-fit=no']);
 $this->registerMetaTag(['name' => 'robots', 'content' => 'noindex, nofollow']);
+
+$identity = Yii::$app->user->identity;
+$controllerId = Yii::$app->controller->id;
+$crumbs = $this->params['breadcrumbs'] ?? [];
 ?>
 <?php $this->beginPage() ?>
 <!DOCTYPE html>
@@ -24,49 +24,77 @@ $this->registerMetaTag(['name' => 'robots', 'content' => 'noindex, nofollow']);
     <title><?= Html::encode($this->title) ?></title>
     <?php $this->head() ?>
 </head>
-<body class="bg-light">
+<body class="admin-layout h-100">
 <?php $this->beginBody() ?>
 
-<?php
-NavBar::begin([
-    'brandLabel' => Html::tag('i', '', ['class' => 'bi bi-shield-lock me-1']) . Yii::$app->name,
-    'brandUrl' => ['/admin'],
-    'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top'],
-]);
-echo Nav::widget([
-    'options' => ['class' => 'navbar-nav ms-auto'],
-    'items' => [
-        ['label' => 'На сайт', 'url' => Yii::$app->homeUrl],
-        [
-            'label' => 'Выход (' . (Yii::$app->user->identity instanceof User ? Yii::$app->user->identity->username : '') . ')',
-            'url' => ['/user/default/logout'],
-            'linkOptions' => ['data-method' => 'post'],
-        ],
-    ],
-]);
-NavBar::end();
-?>
+<div class="d-lg-flex h-100">
+    <aside id="adminSidebar" class="admin-sidebar offcanvas-lg offcanvas-start" tabindex="-1" aria-labelledby="adminSidebarLabel">
+        <div class="offcanvas-header d-lg-none">
+            <div class="admin-brand border-0 p-0">
+                <span class="admin-brand-tile"><i class="bi bi-shield-lock"></i></span>
+                <span>
+                    <span class="admin-brand-name" id="adminSidebarLabel"><?= Html::encode(Yii::$app->name) ?></span>
+                    <span class="admin-brand-sub">панель управления</span>
+                </span>
+            </div>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+        </div>
+        <div class="offcanvas-body d-flex flex-column p-0">
+            <div class="admin-brand d-none d-lg-flex">
+                <span class="admin-brand-tile"><i class="bi bi-shield-lock"></i></span>
+                <span>
+                    <span class="admin-brand-name"><?= Html::encode(Yii::$app->name) ?></span>
+                    <span class="admin-brand-sub">панель управления</span>
+                </span>
+            </div>
+            <nav class="admin-nav flex-grow-1" aria-label="Разделы панели">
+                <div class="admin-nav-label">Управление</div>
+                <a href="/admin/page/index" class="<?= $controllerId === 'page' ? 'active' : '' ?>"<?= $controllerId === 'page' ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-file-earmark-text"></i>Страницы
+                </a>
+                <a href="/admin/guestbook/index" class="<?= $controllerId === 'guestbook' ? 'active' : '' ?>"<?= $controllerId === 'guestbook' ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-inbox"></i>Обращения
+                </a>
+            </nav>
+            <div class="admin-sidebar-footer">yii2-app-starter · admin</div>
+        </div>
+    </aside>
 
-<div class="container-fluid" style="padding-top: 64px;">
-    <div class="row g-0">
-        <nav class="col-md-3 col-lg-2 d-md-block bg-white border-end sidebar p-3">
-            <?= Nav::widget([
-                'options' => ['class' => 'nav-pills flex-column'],
-                'items' => [
-                    [
-                        'label' => Html::tag('i', '', ['class' => 'bi bi-file-earmark-text me-2']) . 'Страницы',
-                        'url' => ['/admin/page/index'],
-                        'encode' => false,
-                    ],
-                    [
-                        'label' => Html::tag('i', '', ['class' => 'bi bi-inbox me-2']) . 'Обращения',
-                        'url' => ['/admin/guestbook/index'],
-                        'encode' => false,
-                    ],
-                ],
-            ]) ?>
-        </nav>
-        <main class="col-md-9 ms-sm-auto col-lg-10 px-md-4 py-3" role="main">
+    <div class="admin-main flex-grow-1">
+        <header class="admin-topbar">
+            <div class="d-flex align-items-center gap-2 min-w-0">
+                <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-label="Меню">
+                    <i class="bi bi-list"></i>
+                </button>
+                <nav class="admin-crumbs text-truncate" aria-label="Хлебные крошки">
+                    <?php foreach ($crumbs as $i => $crumb): ?>
+                        <?php
+                        $label = is_array($crumb) ? (string) ($crumb['label'] ?? '') : (string) $crumb;
+                        $url = is_array($crumb) ? ($crumb['url'] ?? null) : null;
+                        ?>
+                        <?php if ($i > 0): ?><span class="admin-crumbs-sep">/</span><?php endif; ?>
+                        <?php if ($i === count($crumbs) - 1 || $url === null): ?>
+                            <span class="admin-crumbs-current"><?= Html::encode($label) ?></span>
+                        <?php else: ?>
+                            <a href="<?= Html::encode(\yii\helpers\Url::to($url)) ?>"><?= Html::encode($label) ?></a>
+                        <?php endif; ?>
+                    <?php endforeach; ?>
+                </nav>
+            </div>
+            <div class="dropdown">
+                <button class="btn btn-link p-0 border-0 text-decoration-none d-flex align-items-center gap-2" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    <span class="admin-avatar"><?= Html::encode(mb_strtoupper(mb_substr($identity instanceof User ? $identity->username : '?', 0, 1))) ?></span>
+                    <span class="d-none d-sm-inline text-body"><?= Html::encode($identity instanceof User ? $identity->username : '') ?></span>
+                </button>
+                <ul class="dropdown-menu dropdown-menu-end shadow-sm">
+                    <li><a class="dropdown-item" href="<?= Html::encode(Yii::$app->homeUrl) ?>"><i class="bi bi-box-arrow-up-right me-2"></i>На сайт</a></li>
+                    <li><hr class="dropdown-divider"></li>
+                    <li><?= Html::a('<i class="bi bi-box-arrow-right me-2"></i>Выход', ['/user/default/logout'], ['class' => 'dropdown-item', 'data-method' => 'post']) ?></li>
+                </ul>
+            </div>
+        </header>
+
+        <main class="admin-content" role="main">
             <?= Alert::widget() ?>
             <?= $content ?>
         </main>

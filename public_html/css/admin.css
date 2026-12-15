@@ -1,0 +1,324 @@
+/* Admin panel shell in the Adminator (Colorlib) style: light sidebar with
+   mono section labels and a blue active pill, white topbar with breadcrumbs,
+   card-based content on a light gray background. */
+
+:root {
+    --admin-sidebar-width: 264px;
+    --admin-accent: #2563eb;
+    --admin-accent-soft: #e8eefc;
+    --admin-ink: #0f172a;
+    --admin-body: #475569;
+    --admin-muted: #64748b;
+    --admin-line: #e5e9f2;
+    --admin-bg: #eef2f7;
+    --admin-topbar-height: 64px;
+    --admin-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+}
+
+body.admin-layout {
+    background: var(--admin-bg);
+    color: var(--admin-body);
+}
+
+/* Sidebar */
+
+.admin-sidebar {
+    background: #fcfdff;
+    border-right: 1px solid var(--admin-line);
+    --bs-offcanvas-width: var(--admin-sidebar-width);
+}
+
+.admin-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    padding: 0.9rem 1.25rem;
+    min-height: var(--admin-topbar-height);
+    border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-brand-tile {
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, #2563eb, #6d5ef1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.15rem;
+}
+
+.admin-brand-name {
+    display: block;
+    font-weight: 700;
+    color: var(--admin-ink);
+    line-height: 1.15;
+}
+
+.admin-brand-sub {
+    display: block;
+    font-family: var(--admin-mono);
+    font-size: 0.7rem;
+    color: var(--admin-muted);
+}
+
+.admin-nav {
+    padding: 1rem 0.75rem;
+    overflow-y: auto;
+}
+
+.admin-nav-label {
+    padding: 0.25rem 0.75rem 0.5rem;
+    font-family: var(--admin-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94a3b8;
+}
+
+.admin-nav a {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.55rem 0.75rem;
+    margin-bottom: 0.15rem;
+    border-radius: 0.5rem;
+    color: var(--admin-body);
+    text-decoration: none;
+    font-size: 0.925rem;
+}
+
+.admin-nav a i {
+    font-size: 1.05rem;
+}
+
+.admin-nav a:hover {
+    background: #f1f5f9;
+    color: var(--admin-ink);
+}
+
+.admin-nav a.active {
+    background: var(--admin-accent-soft);
+    color: var(--admin-accent);
+    font-weight: 500;
+}
+
+.admin-nav a.active::before {
+    content: "";
+    position: absolute;
+    left: -0.75rem;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    border-radius: 2px;
+    background: var(--admin-accent);
+}
+
+.admin-sidebar-footer {
+    padding: 0.9rem 1.25rem;
+    font-family: var(--admin-mono);
+    font-size: 0.72rem;
+    color: #94a3b8;
+    border-top: 1px solid var(--admin-line);
+}
+
+/* Topbar */
+
+.admin-topbar {
+    position: sticky;
+    top: 0;
+    z-index: 1020;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    min-height: var(--admin-topbar-height);
+    padding: 0.5rem 1.5rem;
+    background: #fff;
+    border-bottom: 1px solid var(--admin-line);
+}
+
+.admin-crumbs {
+    font-size: 0.875rem;
+}
+
+.admin-crumbs a {
+    color: var(--admin-muted);
+    text-decoration: none;
+}
+
+.admin-crumbs a:hover {
+    color: var(--admin-ink);
+}
+
+.admin-crumbs .admin-crumbs-sep {
+    color: #cbd5e1;
+    margin: 0 0.5rem;
+}
+
+.admin-crumbs .admin-crumbs-current {
+    color: var(--admin-ink);
+    font-weight: 500;
+}
+
+.admin-avatar {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #2563eb, #6d5ef1);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 600;
+    font-size: 0.85rem;
+}
+
+/* Content */
+
+.admin-main {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.admin-content {
+    flex: 1;
+    padding: 1.75rem 1.5rem;
+}
+
+.admin-page-head {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+}
+
+.admin-kicker {
+    font-family: var(--admin-mono);
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: #94a3b8;
+    margin-bottom: 0.35rem;
+}
+
+.admin-title {
+    margin: 0;
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--admin-ink);
+}
+
+.admin-lead {
+    margin: 0.35rem 0 0;
+    max-width: 46rem;
+    color: var(--admin-muted);
+}
+
+.admin-content .card {
+    border: 1px solid var(--admin-line);
+    border-radius: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.admin-content .card-body {
+    padding: 1.25rem;
+}
+
+.admin-content .card-title {
+    margin: 0;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--admin-ink);
+}
+
+.admin-content .card-subtitle {
+    font-size: 0.85rem;
+    color: var(--admin-muted);
+}
+
+.admin-content .table {
+    margin-bottom: 0;
+}
+
+.admin-content .table > thead th {
+    background: #f8fafc;
+    color: var(--admin-muted);
+    font-weight: 500;
+    font-size: 0.8rem;
+    border-bottom: 1px solid var(--admin-line);
+    padding: 0.7rem 1rem;
+}
+
+.admin-content .table > thead input[type="text"],
+.admin-content .table > thead select {
+    display: block;
+    width: 100%;
+    margin-top: 0.35rem;
+    padding: 0.3rem 0.55rem;
+    font-size: 0.8rem;
+    font-weight: 400;
+    color: var(--admin-body);
+    background: #fff;
+    border: 1px solid var(--admin-line);
+    border-radius: 0.4rem;
+}
+
+.admin-content .table > thead tr.filters td {
+    padding: 0.4rem 1rem 0.7rem;
+}
+
+.admin-content .table > tbody td {
+    padding: 0.85rem 1rem;
+    border-color: #eef2f6;
+}
+
+.admin-content .table td:last-child,
+.admin-content .table td:nth-last-child(2) {
+    white-space: nowrap;
+}
+
+.admin-content .pagination {
+    margin: 1rem 0 0;
+}
+
+.admin-content .pagination .page-link {
+    color: var(--admin-body);
+    border-color: var(--admin-line);
+}
+
+.admin-content .pagination .active .page-link {
+    background: var(--admin-accent);
+    border-color: var(--admin-accent);
+    color: #fff;
+}
+
+.admin-layout .btn-primary {
+    background: var(--admin-accent);
+    border-color: var(--admin-accent);
+}
+
+.admin-layout .btn-primary:hover,
+.admin-layout .btn-primary:focus {
+    background: #1d4ed8;
+    border-color: #1d4ed8;
+}
+
+/* Desktop: the sidebar is a fixed column of the shell. */
+
+@media (min-width: 992px) {
+    .admin-sidebar {
+        position: sticky;
+        top: 0;
+        flex: 0 0 var(--admin-sidebar-width);
+        width: var(--admin-sidebar-width);
+        height: 100vh;
+    }
+}
