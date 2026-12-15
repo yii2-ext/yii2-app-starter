@@ -2,7 +2,6 @@
 
 use yii\helpers\Html;
 use yii\bootstrap5\ActiveForm;
-use yii\web\JsExpression;
 use yii2\extensions\filepond\FilePond;
 use yii2\extensions\timepicker\TimePicker;
 
@@ -37,24 +36,11 @@ use yii2\extensions\timepicker\TimePicker;
         'pluginOptions' => [
             'showSeconds' => false,
             'showMeridian' => false,
+            // Inclusive working-hours limits; the model regex stays the server-side guard.
+            'minTime' => '08:00',
+            'maxTime' => '18:00',
             'upArrowStyle' => 'bi bi-chevron-up',
             'downArrowStyle' => 'bi bi-chevron-down',
-        ],
-        // The plugin has no time range option, so times outside the working hours snap back to the closest bound.
-        'pluginEvents' => [
-            'changeTime.timepicker' => new JsExpression(<<<'JS'
-                function (event) {
-                    var time = event.time;
-                    if (!time || typeof time.hours !== 'number') {
-                        return;
-                    }
-                    if (time.hours < 8) {
-                        jQuery(this).timepicker('setTime', '08:00:00');
-                    } else if (time.hours > 18 || (time.hours === 18 && time.minutes > 0)) {
-                        jQuery(this).timepicker('setTime', '18:00:00');
-                    }
-                }
-                JS),
         ],
     ]) ?>
 
