@@ -1,0 +1,12 @@
+{
+    "target": ".agents/skills",
+    "aliases": [],
+    "auto-sync": true,
+    "vendor-sources": false,
+    "dependencies": {
+        "composer": {
+            "trusted-replace": true,
+            "trusted": ["yii2-extensions/skill"]
+        }
+    }
+}

@@ -23,9 +23,11 @@
         "zakharov-andrew/yii2-pages": "dev-main"
     },
     "require-dev": {
+        "llm/skills": "1.15.0",
         "php-forge/coding-standard": "0.3",
         "yii2-extensions/debug": "0.3",
         "yii2-extensions/phpstan": "0.6",
+        "yii2-extensions/skill": "0.1",
         "yiisoft/yii2-gii": "22.x-dev"
     },
     "autoload": {
@@ -40,7 +42,8 @@
             "yiisoft/yii2-composer": true,
             "composer/installers": true,
             "php-forge/foxy": true,
-            "phpstan/extension-installer": true
+            "phpstan/extension-installer": true,
+            "llm/skills": true
         },
         "process-timeout": 3600,
         "foxy": {

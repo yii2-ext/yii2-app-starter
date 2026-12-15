@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "05069a2df2afbae4d75f46e6988517c8",
+    "content-hash": "119dafe7660d846e9246d0831aba0cab",
     "packages": [
         {
             "name": "cebe/markdown",
@@ -4729,6 +4729,147 @@
     ],
     "packages-dev": [
         {
+            "name": "internal/path",
+            "version": "1.x-dev",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-internal/path.git",
+                "reference": "dc81f0718a0b47bc3edddd9444d4392436c6be51"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-internal/path/zipball/dc81f0718a0b47bc3edddd9444d4392436c6be51",
+                "reference": "dc81f0718a0b47bc3edddd9444d4392436c6be51",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "buggregator/trap": "^1.15",
+                "infection/infection": "^0.35.2",
+                "llm/skills": "^1.7",
+                "roxblnfk/unpoly": "^1.8.1",
+                "spiral/code-style": "^2.3.1",
+                "testo/bridge-infection": "^0.1.6",
+                "testo/testo": "^0.10.47",
+                "vimeo/psalm": "^7"
+            },
+            "default-branch": true,
+            "type": "library",
+            "autoload": {
+                "psr-4": {
+                    "Internal\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Aleksei Gagarin",
+                    "homepage": "https://github.com/roxblnfk"
+                }
+            ],
+            "description": "Type-safe, immutable file path library with cross-platform support and automatic normalization.",
+            "keywords": [
+                "cross-platform",
+                "file",
+                "filepath",
+                "filesystem",
+                "helper",
+                "path",
+                "unix",
+                "windows"
+            ],
+            "support": {
+                "issues": "https://github.com/php-internal/path/issues",
+                "source": "https://github.com/php-internal/path/tree/1.x"
+            },
+            "funding": [
+                {
+                    "url": "https://boosty.to/roxblnfk",
+                    "type": "boosty"
+                }
+            ],
+            "time": "2026-10-22T12:20:08+00:00",
+            "published-time": "2026-10-22T12:20:12+00:00"
+        },
+        {
+            "name": "llm/skills",
+            "version": "1.15.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/roxblnfk/skills.git",
+                "reference": "3ee0a545bf3ab77591fd9c35f0317191d78203c5"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/roxblnfk/skills/zipball/3ee0a545bf3ab77591fd9c35f0317191d78203c5",
+                "reference": "3ee0a545bf3ab77591fd9c35f0317191d78203c5",
+                "shasum": ""
+            },
+            "require": {
+                "composer-plugin-api": "^2.0",
+                "internal/path": "^1.4",
+                "php": ">=8.2"
+            },
+            "require-dev": {
+                "buggregator/trap": "^1.16",
+                "composer/composer": "^2.10.3",
+                "infection/infection": "dev-testo-bridge-82 as 0.32.6",
+                "roxblnfk/unpoly": "^1.8",
+                "spiral/code-style": "^2.3",
+                "testo/bridge-infection": "0.1 - 1",
+                "testo/testo": "0.10 - 1",
+                "vimeo/psalm": "^7"
+            },
+            "type": "composer-plugin",
+            "extra": {
+                "class": "LLM\\Skills\\Composer\\SkillsPlugin"
+            },
+            "autoload": {
+                "psr-4": {
+                    "LLM\\Skills\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Aleksei Gagarin",
+                    "email": "roxblnfk@gmail.com"
+                }
+            ],
+            "description": "AI skills discovery and management system for LLM agents",
+            "keywords": [
+                "agents",
+                "ai",
+                "ai-agents",
+                "ai-skills",
+                "claude-code",
+                "dev",
+                "llm",
+                "llm-agents",
+                "skills"
+            ],
+            "support": {
+                "issues": "https://github.com/roxblnfk/skills/issues",
+                "source": "https://github.com/roxblnfk/skills"
+            },
+            "funding": [
+                {
+                    "url": "https://boosty.to/roxblnfk",
+                    "type": "boosty"
+                }
+            ],
+            "time": "2026-10-15T12:10:05+00:00",
+            "published-time": "2026-10-15T12:10:20+00:00"
+        },
+        {
             "name": "nikic/php-parser",
             "version": "dev-master",
             "source": {
@@ -5616,6 +5757,56 @@
             },
             "time": "2026-11-18T20:36:47+00:00",
             "published-time": "2026-11-18T21:02:35+00:00"
+        },
+        {
+            "name": "yii2-extensions/skill",
+            "version": "0.1.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/yii2-extensions/skill.git",
+                "reference": "697487b0d188fd5abd05c5e3d81b373ce5bfe0c7"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/yii2-extensions/skill/zipball/697487b0d188fd5abd05c5e3d81b373ce5bfe0c7",
+                "reference": "697487b0d188fd5abd05c5e3d81b373ce5bfe0c7",
+                "shasum": ""
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "skills"
+                },
+                "branch-alias": {
+                    "dev-main": "0.2.x-dev"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Wilmer Arambula",
+                    "email": "terabytesoftw@gmail.com",
+                    "homepage": "https://github.com/terabytesoftw",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Agent skills for Yii 22 applications, framework subsystems, and Yii 2.0 upgrades.",
+            "keywords": [
+                "agent-skills",
+                "claude-code",
+                "codex",
+                "opencode",
+                "yii2"
+            ],
+            "support": {
+                "issues": "https://github.com/yii2-extensions/skill/issues",
+                "source": "https://github.com/yii2-extensions/skill/tree/0.1.0"
+            },
+            "time": "2026-10-19T19:27:23+00:00",
+            "published-time": "2026-10-19T19:29:46+00:00"
         },
         {
             "name": "yiisoft/yii2-gii",
