@@ -1,6 +1,7 @@
 <?php declare(strict_types=1);
 
 use app\modules\admin\Module as AdminModule;
+use app\modules\guestbook\Module as GuestbookModule;
 use app\modules\user\Module;
 use yii\helpers\ArrayHelper;
 use yii\symfonymailer\Mailer;
@@ -23,7 +24,7 @@ $config = [
         '@npm' => dirname(__DIR__, 2) . '/node_modules',
         '@bower' => '@npm',
     ],
-    'defaultRoute' => 'guest-book/create',
+    'defaultRoute' => 'guestbook/guest-book/create',
 
     'components' => [
         'request' => [
@@ -78,10 +79,13 @@ $config = [
             'enablePrettyUrl' => true,
             'showScriptName' => false,
             'rules' => [
-                '' => 'guest-book/create',
-                'guest-book/view/<id:\d+>' => 'guest-book/view',
-                'guest-book/update/<id:\d+>' => 'guest-book/update',
-                'guest-book/download/<id:\d+>' => 'guest-book/download',
+                '' => 'guestbook/guest-book/create',
+                'guest-book' => 'guestbook/guest-book/index',
+                'guest-book/index' => 'guestbook/guest-book/index',
+                'guest-book/view/<id:\d+>' => 'guestbook/guest-book/view',
+                'guest-book/update/<id:\d+>' => 'guestbook/guest-book/update',
+                'guest-book/delete' => 'guestbook/guest-book/delete',
+                'guest-book/download/<id:\d+>' => 'guestbook/guest-book/download',
                 'login' => 'user/default/login',
                 'logout' => 'user/default/logout',
                 'signup' => 'user/signup/index',
@@ -117,6 +121,9 @@ $config = [
         ],
         'admin' => [
             'class' => AdminModule::class,
+        ],
+        'guestbook' => [
+            'class' => GuestbookModule::class,
         ],
     ],
     'params' => $params,

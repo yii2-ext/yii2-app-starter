@@ -4,7 +4,7 @@ use yii\helpers\Html;
 use yii\widgets\DetailView;
 
 /** @var yii\web\View $this */
-/** @var app\models\db\Guestbook $model */
+/** @var app\modules\guestbook\models\Guestbook $model */
 
 $this->title = $model->name;
 $this->params['breadcrumbs'][] = ['label' => 'Guestbooks', 'url' => ['index']];

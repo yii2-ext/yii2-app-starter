@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-use app\models\db\Guestbook;
+use app\modules\guestbook\models\Guestbook;
 use yii\bootstrap5\Html;
 
 /** @var yii\web\View $this */

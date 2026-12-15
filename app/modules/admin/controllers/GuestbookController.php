@@ -2,8 +2,8 @@
 
 namespace app\modules\admin\controllers;
 
-use app\models\db\Guestbook;
-use app\models\db\GuestbookSearch;
+use app\modules\guestbook\models\Guestbook;
+use app\modules\guestbook\models\GuestbookSearch;
 use Yii;
 use yii\filters\VerbFilter;
 use yii\web\NotFoundHttpException;

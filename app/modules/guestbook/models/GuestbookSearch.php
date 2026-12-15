@@ -1,12 +1,12 @@
 <?php declare(strict_types=1);
 
-namespace app\models\db;
+namespace app\modules\guestbook\models;
 
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
 
 /**
- * GuestbookSearch represents the model behind the search form of `app\models\db\Guestbook`.
+ * GuestbookSearch represents the model behind the search form of `app\modules\guestbook\models\Guestbook`.
  */
 class GuestbookSearch extends Guestbook
 {

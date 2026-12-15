@@ -1,6 +1,6 @@
 <?php declare(strict_types=1);
 
-namespace app\models\db;
+namespace app\modules\guestbook\models;
 
 use app\components\AbstractActiveRecord;
 use Yii;

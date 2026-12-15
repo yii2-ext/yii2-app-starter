@@ -5,11 +5,11 @@ use yii\helpers\Html;
 use yii\grid\GridView;
 use yii\grid\ActionColumn;
 use yii\grid\SerialColumn;
-use app\models\db\Guestbook;
+use app\modules\guestbook\models\Guestbook;
 
 
 /** @var yii\web\View $this */
-/** @var app\models\db\GuestbookSearch $searchModel */
+/** @var app\modules\guestbook\models\GuestbookSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
 

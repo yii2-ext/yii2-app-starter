@@ -7,7 +7,7 @@ use yii2\extensions\timepicker\TimePicker;
 
 
 /** @var yii\web\View $this */
-/** @var app\models\db\Guestbook $model */
+/** @var app\modules\guestbook\models\Guestbook $model */
 /** @var yii\widgets\ActiveForm $form */
 ?>
 

@@ -1,13 +1,13 @@
 <?php declare(strict_types=1);
 
-use app\models\db\Guestbook;
+use app\modules\guestbook\models\Guestbook;
 use yii\bootstrap5\Html;
 use yii\grid\ActionColumn;
 use yii\grid\GridView;
 use yii\grid\SerialColumn;
 
 /** @var yii\web\View $this */
-/** @var app\models\db\GuestbookSearch $searchModel */
+/** @var app\modules\guestbook\models\GuestbookSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
 $this->title = 'Обращения';

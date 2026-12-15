@@ -1,9 +1,9 @@
 <?php declare(strict_types=1);
 
-namespace app\controllers;
+namespace app\modules\guestbook\controllers;
 
-use app\models\db\Guestbook;
-use app\models\db\GuestbookSearch;
+use app\modules\guestbook\models\Guestbook;
+use app\modules\guestbook\models\GuestbookSearch;
 use Yii;
 use yii\filters\AccessControl;
 use yii\filters\VerbFilter;
@@ -169,9 +169,5 @@ class GuestBookController extends Controller
         }
 
         throw new NotFoundHttpException('The requested page does not exist.');
-    }
-    public function actionLogin(): string{
-
-        return 'Login guestbook';
     }
 }
