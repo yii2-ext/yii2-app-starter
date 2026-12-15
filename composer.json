@@ -22,8 +22,8 @@
         "zakharov-andrew/yii2-pages": "dev-main"
     },
     "require-dev": {
+        "yii2-extensions/debug": "0.3",
         "yii2-extensions/phpstan": "0.6",
-        "yiisoft/yii2-debug": "22.x-dev",
         "yiisoft/yii2-gii": "22.x-dev"
     },
     "autoload": {

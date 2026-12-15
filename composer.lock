@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "58e33c12bb6b3c30e934e0c5da872df0",
+    "content-hash": "d6efaa4845688e17634f032e935536e7",
     "packages": [
         {
             "name": "cebe/markdown",
@@ -4713,6 +4713,144 @@
             "published-time": "2026-12-13T20:41:41+00:00"
         },
         {
+            "name": "php-forge/debug",
+            "version": "0.4.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-forge/debug.git",
+                "reference": "e4fbb8c3238a4d011ceef5e0094344abd50deaf4"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-forge/debug/zipball/e4fbb8c3238a4d011ceef5e0094344abd50deaf4",
+                "reference": "e4fbb8c3238a4d011ceef5e0094344abd50deaf4",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/coding-standard": "^0.3",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.2",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0.3",
+                "phpunit/phpunit": "^12.5",
+                "psr/log": "^3.0"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "0.5.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "PHPForge\\Debug\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Framework-neutral contracts and declarative presentation models for debugger extensions.",
+            "keywords": [
+                "collector",
+                "debug",
+                "panel"
+            ],
+            "support": {
+                "issues": "https://github.com/php-forge/debug/issues",
+                "source": "https://github.com/php-forge/debug/tree/0.4.1"
+            },
+            "time": "2026-09-26T17:56:56+00:00",
+            "published-time": "2026-09-26T17:58:28+00:00"
+        },
+        {
+            "name": "php-forge/debug-core",
+            "version": "0.2.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-forge/debug-core.git",
+                "reference": "d5d8985933f63e21c94ab604579fe64ab1d9ac2a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-forge/debug-core/zipball/d5d8985933f63e21c94ab604579fe64ab1d9ac2a",
+                "reference": "d5d8985933f63e21c94ab604579fe64ab1d9ac2a",
+                "shasum": ""
+            },
+            "require": {
+                "ext-ctype": "*",
+                "ext-intl": "*",
+                "ext-mbstring": "*",
+                "ext-tokenizer": "*",
+                "php": ">=8.3",
+                "php-forge/debug": "^0.4.1",
+                "ui-awesome/html": "^0.7.2",
+                "ui-awesome/html-core-component": "^0.5.0",
+                "ui-awesome/html-helper": "^0.7.9",
+                "ui-awesome/html-interop": "^0.4.2",
+                "ui-awesome/html-mixin": "^0.8.4",
+                "ui-awesome/html-svg": "^0.8.1",
+                "ui-awesome/svg-sanitizer": "^0.1.1"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/baseline-frontend": "^0.1.0",
+                "php-forge/coding-standard": "^0.3.5",
+                "phpbench/phpbench": "^1.7",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan-strict-rules": "^2.1.3",
+                "phpstan/tally": "^1.0",
+                "phpunit/phpunit": "^12.5",
+                "xepozz/internal-mocker": "^1.4"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "skills"
+                },
+                "branch-alias": {
+                    "dev-main": "0.3.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "PHPForge\\Debug\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Wilmer Arambula",
+                    "email": "terabytesoftw@gmail.com",
+                    "homepage": "https://github.com/terabytesoftw",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Framework-agnostic snapshots, storage, and frontend for PHP debug adapters.",
+            "keywords": [
+                "debug",
+                "debugger",
+                "developer-tools",
+                "php",
+                "profiling"
+            ],
+            "support": {
+                "issues": "https://github.com/php-forge/debug-core/issues",
+                "source": "https://github.com/php-forge/debug-core/tree/0.2.0"
+            },
+            "time": "2026-12-14T18:58:29+00:00",
+            "published-time": "2026-12-14T19:09:41+00:00"
+        },
+        {
             "name": "phpspec/php-diff",
             "version": "v1.1.3",
             "source": {
@@ -4821,6 +4959,348 @@
             "published-time": "2026-12-14T08:02:54+00:00"
         },
         {
+            "name": "ui-awesome/html-core-component",
+            "version": "0.5.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ui-awesome/html-core-component.git",
+                "reference": "840d4828eafc5df9b9d37360b9da08e5cd43f75d"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ui-awesome/html-core-component/zipball/840d4828eafc5df9b9d37360b9da08e5cd43f75d",
+                "reference": "840d4828eafc5df9b9d37360b9da08e5cd43f75d",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.3",
+                "ui-awesome/html-attribute": "^0.8.4",
+                "ui-awesome/html-contracts": "^0.2.4",
+                "ui-awesome/html-core": "^0.9.2",
+                "ui-awesome/html-helper": "^0.7.9",
+                "ui-awesome/html-interop": "^0.4.2",
+                "ui-awesome/html-mixin": "^0.8.4",
+                "ui-awesome/html-svg": "^0.8.1"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/coding-standard": "^0.3",
+                "php-forge/support": "^0.3",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.1",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "skills"
+                },
+                "branch-alias": {
+                    "dev-main": "0.6.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "UIAwesome\\Html\\Core\\Component\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Wilmer Arambula",
+                    "email": "terabytesoftw@gmail.com",
+                    "homepage": "https://github.com/terabytesoftw",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Fluent, immutable component primitives for PHP: alerts, breadcrumbs, dropdowns, navbars, toggles, and menu items.",
+            "keywords": [
+                "alert",
+                "breadcrumb",
+                "core-component",
+                "dropdown",
+                "fluent",
+                "html",
+                "immutable",
+                "menu",
+                "navbar",
+                "php",
+                "theming",
+                "toggle",
+                "ui-awesome"
+            ],
+            "support": {
+                "issues": "https://github.com/ui-awesome/html-core-component/issues",
+                "source": "https://github.com/ui-awesome/html-core-component/tree/0.5.0"
+            },
+            "time": "2026-12-11T19:04:51+00:00",
+            "published-time": "2026-12-11T19:07:06+00:00"
+        },
+        {
+            "name": "ui-awesome/html-svg",
+            "version": "0.8.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ui-awesome/html-svg.git",
+                "reference": "0e821149effaf1d100b36470a8ef71413c4908d2"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ui-awesome/html-svg/zipball/0e821149effaf1d100b36470a8ef71413c4908d2",
+                "reference": "0e821149effaf1d100b36470a8ef71413c4908d2",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-libxml": "*",
+                "php": "^8.3",
+                "ui-awesome/html-attribute": "^0.8.3",
+                "ui-awesome/html-contracts": "^0.2.3",
+                "ui-awesome/html-core": "^0.9.0",
+                "ui-awesome/html-helper": "^0.7.9",
+                "ui-awesome/html-interop": "^0.4",
+                "ui-awesome/html-mixin": "^0.8.3",
+                "ui-awesome/svg-sanitizer": "^0.1"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/coding-standard": "^0.3",
+                "php-forge/support": "^0.3",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.2",
+                "phpstan/phpstan-strict-rules": "^2.0",
+                "phpunit/phpunit": "^12.5"
+            },
+            "type": "library",
+            "extra": {
+                "skills": {
+                    "source": "skills"
+                },
+                "branch-alias": {
+                    "dev-main": "0.9.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "UIAwesome\\Html\\Svg\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Wilmer Arambula",
+                    "email": "terabytesoftw@gmail.com",
+                    "homepage": "https://github.com/terabytesoftw",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Fluent, immutable SVG rendering for PHP: shapes, text, gradients, filters, masks, and sanitized inline SVG.",
+            "keywords": [
+                "filters",
+                "fluent",
+                "gradients",
+                "html",
+                "html-svg",
+                "immutable",
+                "masks",
+                "php",
+                "sanitize",
+                "svg",
+                "ui-awesome"
+            ],
+            "support": {
+                "issues": "https://github.com/ui-awesome/html-svg/issues",
+                "source": "https://github.com/ui-awesome/html-svg/tree/0.8.1"
+            },
+            "time": "2026-12-11T11:46:38+00:00",
+            "published-time": "2026-12-11T11:48:46+00:00"
+        },
+        {
+            "name": "ui-awesome/svg-sanitizer",
+            "version": "0.1.1",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ui-awesome/svg-sanitizer.git",
+                "reference": "91cd0faf9ed71b5e944a8afb28661025deea8ae6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ui-awesome/svg-sanitizer/zipball/91cd0faf9ed71b5e944a8afb28661025deea8ae6",
+                "reference": "91cd0faf9ed71b5e944a8afb28661025deea8ae6",
+                "shasum": ""
+            },
+            "require": {
+                "ext-dom": "*",
+                "ext-libxml": "*",
+                "php": "^8.3"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/coding-standard": "^0.3",
+                "phpbench/phpbench": "^1.7.1",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan": "^2.2",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0.3",
+                "phpstan/tally": "^1.0.2",
+                "phpunit/phpunit": "^12.5",
+                "ui-awesome/html-helper": "^0.7.6"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "0.2.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "uiawesome\\svgsanitizer\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Wilmer Arambula",
+                    "email": "terabytesoftw@gmail.com",
+                    "homepage": "https://github.com/terabytesoftw",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Sanitize static SVG icons for inline rendering with a bounded, namespace-aware policy.",
+            "keywords": [
+                "icons",
+                "inline-svg",
+                "php",
+                "sanitize",
+                "sanitizer",
+                "svg",
+                "svg-sanitizer",
+                "ui-awesome"
+            ],
+            "support": {
+                "issues": "https://github.com/ui-awesome/svg-sanitizer/issues",
+                "source": "https://github.com/ui-awesome/svg-sanitizer"
+            },
+            "time": "2026-12-11T20:52:07+00:00",
+            "published-time": "2026-12-11T20:54:20+00:00"
+        },
+        {
+            "name": "yii2-extensions/debug",
+            "version": "0.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/yii2-extensions/debug.git",
+                "reference": "3e1c7e9cd416cad9dd67c72049e8562aea4b8ac6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/yii2-extensions/debug/zipball/3e1c7e9cd416cad9dd67c72049e8562aea4b8ac6",
+                "reference": "3e1c7e9cd416cad9dd67c72049e8562aea4b8ac6",
+                "shasum": ""
+            },
+            "require": {
+                "composer-runtime-api": "^2.0",
+                "ext-ctype": "*",
+                "ext-intl": "*",
+                "ext-mbstring": "*",
+                "ext-pdo": "*",
+                "php": ">=8.3",
+                "php-forge/debug": "^0.4.1",
+                "php-forge/debug-core": "^0.2",
+                "psr/event-dispatcher": "^1.0",
+                "symfony/mime": "^7.4 || ^8.1",
+                "ui-awesome/html": "^0.7.2",
+                "ui-awesome/html-core": "^0.9.2",
+                "ui-awesome/html-core-component": "^0.5.0",
+                "ui-awesome/html-helper": "^0.7.9",
+                "ui-awesome/html-interop": "^0.4.2",
+                "ui-awesome/html-svg": "^0.8.1",
+                "yiisoft/yii2": "^22.0@dev",
+                "yiisoft/yii2-symfonymailer": "^22.0@dev"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/coding-standard": "^0.3",
+                "php-forge/inertia": "^0.5",
+                "php-forge/vite": "^0.5.3",
+                "phpbench/phpbench": "^1.7",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0.3",
+                "phpstan/tally": "^1.0",
+                "phpunit/phpunit": "^12.5",
+                "xepozz/internal-mocker": "^1.4",
+                "yii2-extensions/inertia": "^0.6",
+                "yii2-extensions/phpstan": "^0.6"
+            },
+            "suggest": {
+                "php-forge/inertia": "Captures the Inertia protocol result of every request in its own panel. Register its collector and panel under `collectors`/`panels` and hand the collector to the component with `dispatchers`; see docs/configuration.md.",
+                "yii2-extensions/inertia": "Provides the `inertia` component that takes the Inertia collector through `dispatchers`; see docs/configuration.md."
+            },
+            "type": "yii2-extension",
+            "extra": {
+                "skills": {
+                    "source": "skills"
+                },
+                "branch-alias": {
+                    "dev-main": "0.4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "yii\\debug\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Wilmer Arambula",
+                    "email": "terabytesoftw@gmail.com",
+                    "homepage": "https://github.com/terabytesoftw",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Debug toolbar and debugger panels for Yii2: requests, logs, queries, profiling, timeline, queue, mail, events, asset bundles, and user switching with a Vite-built dependency-free UI.",
+            "homepage": "https://yii2-framework.github.io/docs/extensions/debug/",
+            "keywords": [
+                "database-profiling",
+                "debug",
+                "debug-toolbar",
+                "debugger",
+                "developer-tools",
+                "php",
+                "profiling",
+                "request-inspector",
+                "timeline",
+                "yii2",
+                "yii2-extension"
+            ],
+            "support": {
+                "docs": "https://yii2-framework.github.io/docs/extensions/debug/",
+                "issues": "https://github.com/yii2-extensions/debug/issues",
+                "source": "https://github.com/yii2-extensions/debug"
+            },
+            "time": "2026-12-14T19:11:14+00:00",
+            "published-time": "2026-12-14T19:23:13+00:00"
+        },
+        {
             "name": "yii2-extensions/phpstan",
             "version": "0.6.0",
             "source": {
@@ -4893,83 +5373,6 @@
             },
             "time": "2026-11-18T20:36:47+00:00",
             "published-time": "2026-11-18T21:02:35+00:00"
-        },
-        {
-            "name": "yiisoft/yii2-debug",
-            "version": "22.x-dev",
-            "source": {
-                "type": "git",
-                "url": "https://github.com/yiisoft/yii2-debug.git",
-                "reference": "ada4e2b6ca733bba0bbd0b1c3e84f390a66fc7f1"
-            },
-            "dist": {
-                "type": "zip",
-                "url": "https://api.github.com/repos/yiisoft/yii2-debug/zipball/ada4e2b6ca733bba0bbd0b1c3e84f390a66fc7f1",
-                "reference": "ada4e2b6ca733bba0bbd0b1c3e84f390a66fc7f1",
-                "shasum": ""
-            },
-            "require": {
-                "ext-mbstring": "*",
-                "php": ">=8.3",
-                "yiisoft/yii2": "^22.0@dev"
-            },
-            "require-dev": {
-                "phpstan/phpstan": "^2.1",
-                "phpstan/phpstan-phpunit": "^2.0",
-                "phpunit/phpunit": "^9.6",
-                "yiisoft/yii2-coding-standards": "~3.0",
-                "yiisoft/yii2-swiftmailer": "*"
-            },
-            "type": "yii2-extension",
-            "autoload": {
-                "psr-4": {
-                    "yii\\debug\\": "src"
-                }
-            },
-            "notification-url": "https://packagist.org/downloads/",
-            "license": [
-                "BSD-3-Clause"
-            ],
-            "authors": [
-                {
-                    "name": "Qiang Xue",
-                    "email": "qiang.xue@gmail.com"
-                },
-                {
-                    "name": "Simon Karlen",
-                    "email": "simi.albi@outlook.com"
-                }
-            ],
-            "description": "The debugger extension for the Yii framework",
-            "keywords": [
-                "debug",
-                "debugger",
-                "dev",
-                "yii2"
-            ],
-            "support": {
-                "forum": "https://www.yiiframework.com/forum/",
-                "irc": "ircs://irc.libera.chat:6697/yii",
-                "issues": "https://github.com/yiisoft/yii2-debug/issues",
-                "source": "https://github.com/yiisoft/yii2-debug",
-                "wiki": "https://www.yiiframework.com/wiki/"
-            },
-            "funding": [
-                {
-                    "url": "https://github.com/yiisoft",
-                    "type": "github"
-                },
-                {
-                    "url": "https://opencollective.com/yiisoft",
-                    "type": "open_collective"
-                },
-                {
-                    "url": "https://tidelift.com/funding/github/packagist/yiisoft/yii2-debug",
-                    "type": "tidelift"
-                }
-            ],
-            "time": "2026-08-05T16:20:10+00:00",
-            "published-time": "2026-08-05T16:20:15+00:00"
         },
         {
             "name": "yiisoft/yii2-gii",
@@ -5049,7 +5452,6 @@
     "stability-flags": {
         "yiisoft/yii2": 20,
         "yiisoft/yii2-bootstrap5": 20,
-        "yiisoft/yii2-debug": 20,
         "yiisoft/yii2-gii": 20,
         "yiisoft/yii2-jquery": 20,
         "yiisoft/yii2-symfonymailer": 20,
