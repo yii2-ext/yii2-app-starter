@@ -2,11 +2,17 @@
     "target": ".agents/skills",
     "aliases": [],
     "auto-sync": true,
-    "vendor-sources": false,
+    "vendor-sources": true,
     "dependencies": {
         "composer": {
             "trusted-replace": true,
-            "trusted": ["yii2-extensions/skill"]
+            "trusted": [
+                "yii2-extensions/skill",
+                "yii2-extensions/filepond",
+                "yii2-extensions/time-picker",
+                "yii2-extensions/debug",
+                "yii2-extensions/csv-export"
+            ]
         }
     }
 }
