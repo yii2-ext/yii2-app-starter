@@ -26,25 +26,16 @@ class Guestbook extends AbstractActiveRecord
      */
     public $fileUpload;
 
-    /**
-     * {@inheritdoc}
-     */
     public static function tableName()
     {
         return 'guestbook';
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function attributes()
     {
         return array_merge(parent::attributes(), ['fileUpload']);
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function rules()
     {
         return [
@@ -71,9 +62,6 @@ class Guestbook extends AbstractActiveRecord
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function attributeLabels()
     {
         return [
@@ -88,9 +76,6 @@ class Guestbook extends AbstractActiveRecord
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function beforeValidate(): bool
     {
         // The time picker widget submits HH:MM:SS even with showSeconds: false; keep HH:mm only.
@@ -101,9 +86,6 @@ class Guestbook extends AbstractActiveRecord
         return parent::beforeValidate();
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function beforeSave($insert): bool
     {
         if (!parent::beforeSave($insert)) {

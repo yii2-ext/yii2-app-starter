@@ -1,13 +1,15 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace app\controllers;
 
-use yii\web\Controller;
-use yii\filters\VerbFilter;
 use app\models\db\Guestbook;
-use yii\filters\AccessControl;
 use app\models\db\GuestbookSearch;
+use Yii;
+use yii\filters\AccessControl;
+use yii\filters\VerbFilter;
+use yii\web\Controller;
 use yii\web\NotFoundHttpException;
+use yii\web\Response;
 use yii\web\UploadedFile;
 
 /**
@@ -15,9 +17,6 @@ use yii\web\UploadedFile;
  */
 class GuestBookController extends Controller
 {
-    /**
-     * @inheritDoc
-     */
     public function behaviors()
     {
         return array_merge(
@@ -63,7 +62,7 @@ class GuestBookController extends Controller
 
     /**
      * Displays a single Guestbook model.
-     * @param int $id ID
+     * @param int $id
      * @return string
      * @throws NotFoundHttpException if the model cannot be found
      */
@@ -77,27 +76,26 @@ class GuestBookController extends Controller
     /**
      * Serves the file uploaded with a guestbook entry.
      *
-     * @param int $id ID
-     * @return \yii\web\Response
+     * @param int $id
      * @throws NotFoundHttpException if the model or its file cannot be found
      */
-    public function actionDownload($id): \yii\web\Response
+    public function actionDownload($id): Response
     {
         $model = $this->findModel($id);
 
-        $path = $model->file !== null ? \Yii::getAlias('@app/storage/uploads') . '/' . $model->file : null;
+        $path = $model->file !== null ? Yii::getAlias('@app/storage/uploads') . '/' . $model->file : null;
 
         if ($path === null || !is_file($path)) {
             throw new NotFoundHttpException('File not found.');
         }
 
-        return \Yii::$app->response->sendFile($path, basename($model->file));
+        return Yii::$app->response->sendFile($path, basename($model->file));
     }
 
     /**
      * Creates a new Guestbook model.
      * If creation is successful, the browser will be redirected to the 'view' page.
-     * @return string|\yii\web\Response
+     * @return string|Response
      */
     public function actionCreate()
     {
@@ -107,7 +105,7 @@ class GuestBookController extends Controller
             $model->fileUpload = UploadedFile::getInstance($model, 'fileUpload');
 
             if ($model->load($this->request->post()) && $model->save()) {
-                \Yii::$app->session->setFlash('success', 'Спасибо за обращение мы с вами свяжемся');
+                Yii::$app->session->setFlash('success', 'Спасибо за обращение мы с вами свяжемся');
                 return $this->refresh();
             }
         } else {
@@ -122,8 +120,8 @@ class GuestBookController extends Controller
     /**
      * Updates an existing Guestbook model.
      * If update is successful, the browser will be redirected to the 'view' page.
-     * @param int $id ID
-     * @return string|\yii\web\Response
+     * @param int $id
+     * @return string|Response
      * @throws NotFoundHttpException if the model cannot be found
      */
     public function actionUpdate($id)
@@ -146,8 +144,8 @@ class GuestBookController extends Controller
     /**
      * Deletes an existing Guestbook model.
      * If deletion is successful, the browser will be redirected to the 'index' page.
-     * @param int $id ID
-     * @return \yii\web\Response
+     * @param int $id
+     * @return Response
      * @throws NotFoundHttpException if the model cannot be found
      */
     public function actionDelete($id)
@@ -160,7 +158,7 @@ class GuestBookController extends Controller
     /**
      * Finds the Guestbook model based on its primary key value.
      * If the model is not found, a 404 HTTP exception will be thrown.
-     * @param int $id ID
+     * @param int $id
      * @return Guestbook the loaded model
      * @throws NotFoundHttpException if the model cannot be found
      */
@@ -172,7 +170,7 @@ class GuestBookController extends Controller
 
         throw new NotFoundHttpException('The requested page does not exist.');
     }
-    public function actionLogin(){
+    public function actionLogin(): string{
 
         return 'Login guestbook';
     }

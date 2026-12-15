@@ -89,8 +89,6 @@ class SignupForm extends Model
      *
      * A concurrent request may take the same username between the check above and this insert; the database
      * unique index then raises {@see IntegrityException}, which is treated like the silent duplicate case.
-     *
-     * @return User|false|null
      */
     private function insertUser(User $user): User|false|null
     {

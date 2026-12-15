@@ -83,7 +83,7 @@ class SignupController extends Controller
     /**
      * Activates the account that owns the email confirmation token.
      */
-    public function actionConfirm(?string $token = null): Response
+    public function actionConfirm(null|string $token = null): Response
     {
         $user = $token === null ? null : User::findByVerificationToken($token);
 

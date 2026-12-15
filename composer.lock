@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "d6efaa4845688e17634f032e935536e7",
+    "content-hash": "05069a2df2afbae4d75f46e6988517c8",
     "packages": [
         {
             "name": "cebe/markdown",
@@ -3984,6 +3984,81 @@
             "published-time": "2026-11-23T00:53:16+00:00"
         },
         {
+            "name": "yii2-extensions/csv-export",
+            "version": "dev-main",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/yii2-extensions/csv-export.git",
+                "reference": "d5010e9e886a1021cfa0e22eacae8a1dbc838b44"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/yii2-extensions/csv-export/zipball/d5010e9e886a1021cfa0e22eacae8a1dbc838b44",
+                "reference": "d5010e9e886a1021cfa0e22eacae8a1dbc838b44",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3",
+                "yiisoft/yii2": "~2.0.55 || ^22.0@dev"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/coding-standard": "^0.3",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0.3",
+                "phpunit/phpunit": "^12.5",
+                "xepozz/internal-mocker": "^1.4",
+                "yii2-extensions/phpstan": "^0.6"
+            },
+            "suggest": {
+                "ext-zip": "Required for the built-in ZIP archiver. Single CSV files and custom archivers can work without it."
+            },
+            "default-branch": true,
+            "type": "yii2-extension",
+            "extra": {
+                "skills": {
+                    "source": "skills"
+                },
+                "branch-alias": {
+                    "dev-main": "0.2.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "yii2\\extensions\\csvexport\\": "src"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "authors": [
+                {
+                    "name": "Wilmer Arambula",
+                    "email": "terabytesoftw@gmail.com",
+                    "homepage": "https://github.com/terabytesoftw",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Yii2 extension data export to CSV file",
+            "keywords": [
+                "csv",
+                "export",
+                "large data",
+                "yii2"
+            ],
+            "support": {
+                "docs": "https://github.com/yii2-extensions/csv-export#readme",
+                "forum": "http://www.yiiframework.com/forum/",
+                "issues": "https://github.com/yii2-extensions/csv-export/issues",
+                "source": "https://github.com/yii2-extensions/csv-export"
+            },
+            "time": "2026-12-07T10:24:46+00:00",
+            "published-time": "2026-12-07T10:24:51+00:00"
+        },
+        {
             "name": "yii2-extensions/filepond",
             "version": "0.3.0",
             "source": {
@@ -4713,6 +4788,65 @@
             "published-time": "2026-12-13T20:41:41+00:00"
         },
         {
+            "name": "php-forge/coding-standard",
+            "version": "0.3.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-forge/coding-standard.git",
+                "reference": "dbf9438796c31fad9bcd33569bfeb7c5e8be75ec"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-forge/coding-standard/zipball/dbf9438796c31fad9bcd33569bfeb7c5e8be75ec",
+                "reference": "dbf9438796c31fad9bcd33569bfeb7c5e8be75ec",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=8.3",
+                "rector/rector": "^2.1",
+                "symplify/easy-coding-standard": "^13.0"
+            },
+            "require-dev": {
+                "php-forge/baseline": "^0.1",
+                "yii2-extensions/scaffold": "^0.1"
+            },
+            "type": "library",
+            "extra": {
+                "scaffold": {
+                    "manifest": "scaffold.json",
+                    "allowed-packages": [
+                        "php-forge/baseline"
+                    ]
+                },
+                "branch-alias": {
+                    "dev-main": "0.4.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "PHPForge\\CodingStandard\\": "./"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "Centralized ECS and Rector configurations for PHP projects.",
+            "keywords": [
+                "ECS",
+                "coding-standard",
+                "php",
+                "rector",
+                "scaffold-provider"
+            ],
+            "support": {
+                "issues": "https://github.com/php-forge/coding-standard/issues",
+                "source": "https://github.com/php-forge/coding-standard/tree/0.3.0"
+            },
+            "time": "2026-05-05T23:44:26+00:00",
+            "published-time": "2026-05-05T23:48:14+00:00"
+        },
+        {
             "name": "php-forge/debug",
             "version": "0.4.1",
             "source": {
@@ -4957,6 +5091,115 @@
             ],
             "time": "2026-12-14T08:02:47+00:00",
             "published-time": "2026-12-14T08:02:54+00:00"
+        },
+        {
+            "name": "rector/rector",
+            "version": "2.9.5",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/rectorphp/rector.git",
+                "reference": "ae2faa542579ec7945a22272b4c6d17104bcb3da"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/rectorphp/rector/zipball/ae2faa542579ec7945a22272b4c6d17104bcb3da",
+                "reference": "ae2faa542579ec7945a22272b4c6d17104bcb3da",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^7.4|^8.0",
+                "phpstan/phpstan": "^2.4"
+            },
+            "conflict": {
+                "driftingly/rector-laravel": "*",
+                "rector/rector-doctrine": "*",
+                "rector/rector-downgrade-php": "*",
+                "rector/rector-pest": "*",
+                "rector/rector-phpunit": "*",
+                "rector/rector-symfony": "*"
+            },
+            "bin": [
+                "bin/rector"
+            ],
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Instant Upgrade and Automated Refactoring of any PHP code",
+            "homepage": "https://getrector.com/",
+            "keywords": [
+                "automation",
+                "dev",
+                "migration",
+                "refactoring"
+            ],
+            "support": {
+                "issues": "https://github.com/rectorphp/rector/issues",
+                "source": "https://github.com/rectorphp/rector/tree/2.9.5"
+            },
+            "funding": [
+                {
+                    "url": "https://github.com/tomasvotruba",
+                    "type": "github"
+                }
+            ],
+            "time": "2026-12-13T21:12:58+00:00",
+            "published-time": "2026-12-13T21:13:04+00:00"
+        },
+        {
+            "name": "symplify/easy-coding-standard",
+            "version": "13.3.26",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/ecsphp/ecs.git",
+                "reference": "467111eb0caee0b80167c75a4aef167c11c51b66"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/ecsphp/ecs/zipball/467111eb0caee0b80167c75a4aef167c11c51b66",
+                "reference": "467111eb0caee0b80167c75a4aef167c11c51b66",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.2"
+            },
+            "conflict": {
+                "friendsofphp/php-cs-fixer": "<3.95.20",
+                "phpcsstandards/php_codesniffer": "<4.0.4",
+                "symplify/coding-standard": "<13.0"
+            },
+            "bin": [
+                "bin/ecs"
+            ],
+            "type": "library",
+            "autoload": {
+                "files": [
+                    "bootstrap.php"
+                ]
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "description": "Use Coding Standard with 0-knowledge of PHP-CS-Fixer and PHP_CodeSniffer",
+            "keywords": [
+                "Code style",
+                "automation",
+                "fixer",
+                "static analysis"
+            ],
+            "support": {
+                "issues": "https://github.com/ecsphp/ecs/issues",
+                "source": "https://github.com/ecsphp/ecs/tree/13.3.26"
+            },
+            "time": "2026-12-11T20:52:14+00:00",
+            "published-time": "2026-12-11T20:52:22+00:00"
         },
         {
             "name": "ui-awesome/html-core-component",
@@ -5450,6 +5693,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
+        "yii2-extensions/csv-export": 20,
         "yiisoft/yii2": 20,
         "yiisoft/yii2-bootstrap5": 20,
         "yiisoft/yii2-gii": 20,

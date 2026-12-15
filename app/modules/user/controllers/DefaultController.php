@@ -4,17 +4,14 @@ declare(strict_types=1);
 
 namespace app\modules\user\controllers;
 
-use Yii;
 use app\modules\user\models\LoginForm;
+use Yii;
 use yii\filters\VerbFilter;
 use yii\web\Controller;
 use yii\web\Response;
 
 class DefaultController extends Controller
 {
-    /**
-     * {@inheritdoc}
-     */
     public function behaviors()
     {
         return [

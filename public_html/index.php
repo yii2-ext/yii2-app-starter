@@ -1,6 +1,7 @@
-<?php
+<?php declare(strict_types=1);
 
-use yii\helpers\VarDumper;
+use yii\web\Application;
+
 
 // comment out the following two lines when deployed to production
 defined('YII_DEBUG') or define('YII_DEBUG', true);
@@ -11,7 +12,7 @@ require __DIR__ . '/../vendor/yiisoft/yii2/Yii.php';
 
 $config = require __DIR__ . '/../app/config/web.php';
 
-$app = new yii\web\Application($config);
+$app = new Application($config);
 
 
 $app->run();

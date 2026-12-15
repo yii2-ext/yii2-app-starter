@@ -4,8 +4,8 @@ declare(strict_types=1);
 
 namespace app\modules\user\commands;
 
-use SensitiveParameter;
 use app\modules\user\models\User;
+use SensitiveParameter;
 use yii\console\Controller;
 use yii\console\ExitCode;
 

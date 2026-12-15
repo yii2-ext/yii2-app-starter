@@ -2,6 +2,16 @@
 
 declare(strict_types=1);
 
+use yii\caching\FileCache;
+use yii\db\Connection;
+use yii\i18n\I18N;
+use yii\log\Dispatcher;
+use yii\web\AssetManager;
+use yii\web\ErrorHandler;
+use yii\web\Request;
+use yii\web\UrlManager;
+use yii\web\User;
+
 return [
     'params' => [
         'adminEmail' => 'admin@domain.com',
@@ -13,32 +23,32 @@ return [
     ],
     'components' => [
         'db' => [
-            'class' => yii\db\Connection::class,
+            'class' => Connection::class,
         ],
         'request' => [
-            'class' => yii\web\Request::class,
+            'class' => Request::class,
         ],
         'cache' => [
-            'class' => yii\caching\FileCache::class,
+            'class' => FileCache::class,
         ],
         'user' => [
-            'class' => yii\web\User::class,
+            'class' => User::class,
             'identityClass' => app\modules\user\models\User::class,
         ],
         'errorHandler' => [
-            'class' => yii\web\ErrorHandler::class,
+            'class' => ErrorHandler::class,
         ],
         'log' => [
-            'class' => yii\log\Dispatcher::class,
+            'class' => Dispatcher::class,
         ],
         'urlManager' => [
-            'class' => yii\web\UrlManager::class,
+            'class' => UrlManager::class,
         ],
         'assetManager' => [
-            'class' => yii\web\AssetManager::class,
+            'class' => AssetManager::class,
         ],
         'i18n' => [
-            'class' => yii\i18n\I18N::class,
+            'class' => I18N::class,
         ],
     ],
 ];

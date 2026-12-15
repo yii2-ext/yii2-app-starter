@@ -37,9 +37,7 @@ class LoginForm extends Model
     {
         if (!$this->hasErrors()) {
             $user = $this->getUser();
-            $passwordIsValid = $user === null
-                ? User::verifyPasswordAgainstDummyHash($this->password)
-                : $user->validatePassword($this->password);
+            $passwordIsValid = $user?->validatePassword($this->password) ?? User::verifyPasswordAgainstDummyHash($this->password);
 
             if (!$passwordIsValid) {
                 $this->addError($attribute, Yii::t('app', 'Incorrect username or password.'));
@@ -81,9 +79,7 @@ class LoginForm extends Model
 
     protected function getUser(): User|null
     {
-        if ($this->_user === null) {
-            $this->_user = User::findByUsername($this->username);
-        }
+        $this->_user ??= User::findByUsername($this->username);
 
         return $this->_user;
     }

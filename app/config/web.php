@@ -1,5 +1,9 @@
 <?php declare(strict_types=1);
 
+use app\modules\user\Module;
+use yii\helpers\ArrayHelper;
+use yii\symfonymailer\Mailer;
+
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
 
@@ -31,7 +35,7 @@ $config = [
             'class' => 'yii\caching\FileCache',
         ],
         'mailer' => [
-            'class' => \yii\symfonymailer\Mailer::class,
+            'class' => Mailer::class,
             'viewPath' => '@app/mail',
             // In debug mode the letters are written to @runtime/mail instead of being sent.
             'useFileTransport' => YII_DEBUG,
@@ -99,7 +103,7 @@ $config = [
     ],
     'modules' => [
         'user' => [
-            'class' => \app\modules\user\Module::class,
+            'class' => Module::class,
             'enableRegistration' => true,
         ],
         'pages' => [
@@ -113,13 +117,13 @@ $config = [
 
 if (YII_ENV_DEV) {
     // configuration adjustments for 'dev' environment
-    $config = \yii\helpers\ArrayHelper::merge($config, require __DIR__ . '/debug.php');
+    $config = ArrayHelper::merge($config, require __DIR__ . '/debug.php');
 
     $config['bootstrap'][] = 'gii';
     $config['modules']['gii'] = [
         'class' => 'yii\gii\Module',
         // uncomment the following to add your IP if you are not connecting from localhost.
-        //'allowedIPs' => ['127.0.0.1', '::1'],
+        // 'allowedIPs' => ['127.0.0.1', '::1'],
     ];
 }
 

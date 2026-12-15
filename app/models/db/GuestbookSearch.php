@@ -1,20 +1,16 @@
-<?php
+<?php declare(strict_types=1);
 
 namespace app\models\db;
 
 use yii\base\Model;
 use yii\data\ActiveDataProvider;
-use app\models\db\Guestbook;
 
 /**
  * GuestbookSearch represents the model behind the search form of `app\models\db\Guestbook`.
  */
 class GuestbookSearch extends Guestbook
 {
-    /**
-     * {@inheritdoc}
-     */
-    public function rules()
+    public function rules(): array
     {
         return [
             [['id', 'created_at'], 'integer'],
@@ -22,9 +18,6 @@ class GuestbookSearch extends Guestbook
         ];
     }
 
-    /**
-     * {@inheritdoc}
-     */
     public function scenarios()
     {
         // bypass scenarios() implementation in the parent class
@@ -35,10 +28,8 @@ class GuestbookSearch extends Guestbook
      * Creates data provider instance with search query applied
      *
      * @param array $params
-     *
-     * @return ActiveDataProvider
      */
-    public function search($params)
+    public function search($params): ActiveDataProvider
     {
         $query = Guestbook::find();
 

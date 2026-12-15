@@ -1,4 +1,7 @@
-<?php
+<?php declare(strict_types=1);
+
+use app\modules\user\Module;
+use yii\helpers\ArrayHelper;
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
@@ -40,7 +43,7 @@ $config = [
     ],
     'modules' => [
         'user' => [
-            'class' => \app\modules\user\Module::class,
+            'class' => Module::class,
             'controllerNamespace' => 'app\modules\user\commands',
         ],
     ],
@@ -54,7 +57,7 @@ if (YII_ENV_DEV) {
         'class' => 'yii\gii\Module',
     ];
 
-    $config = \yii\helpers\ArrayHelper::merge($config, require __DIR__ . '/debug-console.php');
+    $config = ArrayHelper::merge($config, require __DIR__ . '/debug-console.php');
 }
 
 return $config;

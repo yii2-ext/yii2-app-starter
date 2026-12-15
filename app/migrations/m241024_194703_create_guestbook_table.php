@@ -8,10 +8,7 @@ use yii\db\Schema;
  */
 class m241024_194703_create_guestbook_table extends Migration
 {
-    /**
-     * {@inheritdoc}
-     */
-    public function safeUp()
+    public function safeUp(): void
     {
         $this->createTable('{{%guestbook}}', [
             'id' => Schema::TYPE_PK,
@@ -23,10 +20,7 @@ class m241024_194703_create_guestbook_table extends Migration
         ]);
     }
 
-    /**
-     * {@inheritdoc}
-     */
-    public function safeDown()
+    public function safeDown(): void
     {
         $this->dropTable('{{%guestbook}}');
     }

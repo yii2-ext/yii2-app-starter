@@ -63,7 +63,7 @@ class PasswordResetController extends Controller
     /**
      * Sets a new password for the account that owns a valid password reset token.
      */
-    public function actionReset(?string $token = null): string|Response
+    public function actionReset(null|string $token = null): string|Response
     {
         $user = $token === null ? null : User::findByPasswordResetToken($token);
 
