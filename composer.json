@@ -21,7 +21,8 @@
         "yiisoft/yii2-jquery": "^1.0@dev",
         "yiisoft/yii2-symfonymailer": "^22@dev",
         "zakharov-andrew/yii2-pages": "dev-main",
-        "yii2-ext/rbac": "*@dev"
+        "yii2-ext/rbac": "*@dev",
+        "yii2-ext/ui": "*@dev"
     },
     "require-dev": {
         "llm/skills": "1.15.0",
@@ -95,6 +96,13 @@
         {
             "type": "path",
             "url": "../yii2-ext-rbac",
+            "options": {
+                "symlink": true
+            }
+        },
+        {
+            "type": "path",
+            "url": "../yii2-ext-ui",
             "options": {
                 "symlink": true
             }

@@ -104,7 +104,7 @@ $config = [
                 'pages/<id:\d+>/edit' => 'pages/default/update',
                 'pages/<id:\d+>/delete' => 'pages/default/delete',
                 'page/<url:[a-zA-Z0-9\-_]+>' => 'pages/default/view',
-                'admin' => 'admin/page/index',
+                'admin' => 'admin/dashboard/index',
                 'admin/page/<id:\d+>/edit' => 'admin/page/update',
                 'admin/guest-book/<id:\d+>/edit' => 'admin/guestbook/update',
             ],

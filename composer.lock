@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2d507bb47dd46235918cbe6946f5dbf1",
+    "content-hash": "9e206ce17cc57d6a36d90076ae9a3cd1",
     "packages": [
         {
             "name": "cebe/markdown",
@@ -3989,7 +3989,7 @@
             "dist": {
                 "type": "path",
                 "url": "../yii2-ext-rbac",
-                "reference": "d3711adac9f1ebefa93f882add7361b2476496fd"
+                "reference": "fb42a8dc856b9328bd326066baa41e0232bce289"
             },
             "require": {
                 "php": ">=8.3",
@@ -4073,6 +4073,105 @@
             "support": {
                 "issues": "https://github.com/yii2-ext/rbac/issues",
                 "source": "https://github.com/yii2-ext/rbac"
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
+            "name": "yii2-ext/ui",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../yii2-ext-ui",
+                "reference": "b518c6d1f69124060161419b10ff86b1af8c6b70"
+            },
+            "require": {
+                "ext-mbstring": "*",
+                "php": ">=8.3",
+                "yiisoft/yii2": "^22.0@dev",
+                "yiisoft/yii2-bootstrap5": "^22.0@dev"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/coding-standard": "^0.3",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0.3",
+                "phpunit/phpunit": "^12.5",
+                "yii2-extensions/phpstan": "^0.6"
+            },
+            "type": "yii2-extension",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "yii2\\ext\\ui\\": "src"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "yii2\\ext\\ui\\tests\\": "tests"
+                }
+            },
+            "scripts": {
+                "actionlint": [
+                    "actionlint"
+                ],
+                "check-dependencies": [
+                    "composer-require-checker check"
+                ],
+                "ecs": [
+                    "ecs check --fix"
+                ],
+                "ecs-check": [
+                    "ecs check --ansi"
+                ],
+                "mutation": [
+                    "Composer\\Config::disableProcessTimeout",
+                    "@php -d memory_limit=-1 vendor/bin/infection"
+                ],
+                "mutation-static": [
+                    "@mutation --static-analysis-tool=phpstan"
+                ],
+                "rector": [
+                    "rector process"
+                ],
+                "rector-check": [
+                    "rector process --dry-run"
+                ],
+                "static": [
+                    "phpstan --memory-limit=-1"
+                ],
+                "tests": [
+                    "phpunit"
+                ],
+                "zizmor": [
+                    "zizmor --persona=pedantic .github"
+                ]
+            },
+            "license": [
+                "MIT"
+            ],
+            "description": "Bootstrap 5 UI widgets for Yii2 22 admin dashboards: layout, sidebar, metric cards, charts, tables and forms, ported from iguazoft/yii2-ui",
+            "homepage": "https://github.com/yii2-ext/ui",
+            "keywords": [
+                "admin",
+                "bootstrap5",
+                "dashboard",
+                "extension",
+                "ui",
+                "widgets",
+                "yii2"
+            ],
+            "support": {
+                "issues": "https://github.com/yii2-ext/ui/issues",
+                "source": "https://github.com/yii2-ext/ui"
             },
             "transport-options": {
                 "symlink": true,
@@ -5981,6 +6080,7 @@
     "minimum-stability": "dev",
     "stability-flags": {
         "yii2-ext/rbac": 20,
+        "yii2-ext/ui": 20,
         "yii2-extensions/csv-export": 20,
         "yiisoft/yii2": 20,
         "yiisoft/yii2-bootstrap5": 20,

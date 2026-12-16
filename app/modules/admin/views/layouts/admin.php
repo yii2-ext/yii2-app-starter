@@ -49,6 +49,9 @@ $crumbs = $this->params['breadcrumbs'] ?? [];
                 </span>
             </div>
             <nav class="admin-nav flex-grow-1" aria-label="<?= Html::encode(Yii::t('app', 'Panel sections')) ?>">
+                <a href="/admin/dashboard" class="<?= $controllerId === 'dashboard' ? 'active' : '' ?>"<?= $controllerId === 'dashboard' ? ' aria-current="page"' : '' ?>>
+                    <i class="bi bi-speedometer2"></i><?= Html::encode(Yii::t('app', 'Dashboard')) ?>
+                </a>
                 <div class="admin-nav-label"><?= Html::encode(Yii::t('app', 'Management')) ?></div>
                 <a href="/admin/page/index" class="<?= $controllerId === 'page' ? 'active' : '' ?>"<?= $controllerId === 'page' ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-file-earmark-text"></i><?= Html::encode(Yii::t('app', 'Pages')) ?>
