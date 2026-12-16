@@ -64,6 +64,17 @@ class PagesDefaultController extends DefaultController
     }
 
     /**
+     * Renders the page with the application view, because the vendor view calls the
+     * removed User::hasRole() method.
+     */
+    public function actionView($url): string
+    {
+        return $this->render('@app/views/pages/view', [
+            'model' => $this->findModelbyUrl($url),
+        ]);
+    }
+
+    /**
      * Loads the posted form and reads the Open Graph upload so validation sees an UploadedFile.
      */
     private function load(Page $model): bool
