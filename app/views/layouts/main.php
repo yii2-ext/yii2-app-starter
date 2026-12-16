@@ -44,8 +44,7 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         ['label' => Yii::t('app', 'About the site'), 'url' => ['/pages/default/view', 'url' => 'about']],
         ['label' => Yii::t('app', 'Applications'), 'url' => ['/guest-book/index']],
     ];
-    $identity = Yii::$app->user->identity;
-    if ($identity instanceof \app\modules\user\models\User && $identity->hasRole(\app\modules\user\models\User::ROLE_ADMIN)) {
+    if (Yii::$app->user->can(\app\modules\user\models\User::ROLE_ADMIN)) {
         $menuItems[] = ['label' => Yii::t('app', 'Admin'), 'url' => ['/admin']];
     }
     if (Yii::$app->user->isGuest) {

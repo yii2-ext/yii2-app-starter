@@ -6,6 +6,7 @@ namespace app\modules\user\commands;
 
 use app\modules\user\models\User;
 use SensitiveParameter;
+use Yii;
 use yii\console\Controller;
 use yii\console\ExitCode;
 
@@ -17,7 +18,7 @@ use yii\console\ExitCode;
 class CreateController extends Controller
 {
     /**
-     * @var string Role assigned to the new user: `user` (default) or `admin`.
+     * @var string The RBAC role assigned to the new user: `user` (default) or `admin`.
      */
     public $role = User::ROLE_USER;
 
@@ -31,10 +32,18 @@ class CreateController extends Controller
 
     public function actionIndex(string $username, string $email, #[SensitiveParameter] string $password): int
     {
+        $auth = Yii::$app->authManager;
+        $role = $auth->getRole($this->role);
+
+        if ($role === null) {
+            $this->stderr("Unknown role: {$this->role}" . PHP_EOL);
+
+            return ExitCode::UNSPECIFIED_ERROR;
+        }
+
         $user = new User();
         $user->username = $username;
         $user->email = $email;
-        $user->role = $this->role;
         $user->status = User::STATUS_ACTIVE;
         $user->generateAuthKey();
         $user->setPassword($password);
@@ -49,7 +58,9 @@ class CreateController extends Controller
             return ExitCode::UNSPECIFIED_ERROR;
         }
 
-        $this->stdout("User created: {$user->username} (id={$user->id}, role={$user->role})" . PHP_EOL);
+        $auth->assign($role, (int) $user->id);
+
+        $this->stdout("User created: {$user->username} (id={$user->id}, role={$this->role})" . PHP_EOL);
 
         return ExitCode::OK;
     }

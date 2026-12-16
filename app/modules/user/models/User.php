@@ -21,7 +21,6 @@ use yii\web\IdentityInterface;
  * @property string|null $verification_token
  * @property string $email
  * @property string $auth_key
- * @property string $role
  * @property int $status
  * @property int $created_at
  * @property int $updated_at
@@ -33,6 +32,9 @@ class User extends ActiveRecord implements IdentityInterface
     public const STATUS_INACTIVE = 9;
     public const STATUS_ACTIVE = 10;
 
+    /**
+     * Names of the RBAC roles managed by the auth manager; the roles are not stored on the user record.
+     */
     public const ROLE_USER = 'user';
     public const ROLE_ADMIN = 'admin';
 
@@ -69,8 +71,6 @@ class User extends ActiveRecord implements IdentityInterface
             [['username', 'email'], 'unique'],
             ['status', 'default', 'value' => self::STATUS_ACTIVE],
             ['status', 'in', 'range' => [self::STATUS_ACTIVE, self::STATUS_INACTIVE, self::STATUS_DELETED]],
-            ['role', 'default', 'value' => self::ROLE_USER],
-            ['role', 'in', 'range' => [self::ROLE_USER, self::ROLE_ADMIN]],
         ];
     }
 
@@ -249,11 +249,6 @@ class User extends ActiveRecord implements IdentityInterface
         $this->removeVerificationToken();
 
         return $this->save(false);
-    }
-
-    public function hasRole(string $role): bool
-    {
-        return $this->role === $role;
     }
 
     /**
