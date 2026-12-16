@@ -2,11 +2,13 @@
 
 namespace app\modules\admin\controllers;
 
+use app\helpers\OgImage;
 use app\modules\admin\models\Page;
 use Yii;
 use yii\filters\VerbFilter;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
+use yii\web\UploadedFile;
 use ZakharovAndrew\pages\models\PagesSearch;
 
 /**
@@ -41,7 +43,7 @@ class PageController extends AdminController
     {
         $model = new Page();
 
-        if ($model->load(Yii::$app->request->post()) && $this->save($model)) {
+        if ($this->loadPost($model) && $this->save($model)) {
             Yii::$app->session->setFlash('success', 'Страница создана.');
 
             return $this->redirect(['index']);
@@ -54,7 +56,7 @@ class PageController extends AdminController
     {
         $model = $this->findModel($id);
 
-        if ($model->load(Yii::$app->request->post()) && $this->save($model)) {
+        if ($this->loadPost($model) && $this->save($model)) {
             Yii::$app->session->setFlash('success', 'Страница обновлена.');
 
             return $this->redirect(['index']);
@@ -72,12 +74,32 @@ class PageController extends AdminController
     }
 
     /**
-     * Fills the url from the title when it is left empty, then saves the model.
+     * Loads the posted form and replaces the kept-entry string of the Open Graph
+     * field with the actual upload, so validation sees an UploadedFile or null.
+     */
+    private function loadPost(Page $model): bool
+    {
+        if (!$model->load(Yii::$app->request->post())) {
+            return false;
+        }
+
+        $model->ogImageUpload = UploadedFile::getInstance($model, 'ogImageUpload');
+
+        return true;
+    }
+
+    /**
+     * Fills the url from the title when it is left empty, processes the Open Graph
+     * upload, then saves the model.
      */
     private function save(Page $model): bool
     {
         if (trim((string) $model->url) === '') {
             $model->url = Page::translite(trim((string) $model->title));
+        }
+
+        if (!$model->validate() || !OgImage::apply($model)) {
+            return false;
         }
 
         return $model->save();

@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
 
+use app\controllers\PagesDefaultController;
 use app\modules\admin\Module as AdminModule;
 use app\modules\guestbook\Module as GuestbookModule;
 use app\modules\user\Module;
@@ -118,6 +119,11 @@ $config = [
             'class' => \ZakharovAndrew\pages\Module::class,
             'bootstrapVersion' => 5,
             'showTitle' => true,
+            // The vendor controller stores og_image as a plain URL string; swap it for the
+            // app controller whose create/update use the FilePond upload (shared with admin).
+            'controllerMap' => [
+                'default' => PagesDefaultController::class,
+            ],
         ],
         'admin' => [
             'class' => AdminModule::class,

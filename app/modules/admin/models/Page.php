@@ -2,6 +2,7 @@
 
 namespace app\modules\admin\models;
 
+use yii\web\UploadedFile;
 use ZakharovAndrew\pages\models\Pages;
 
 /**
@@ -10,11 +11,31 @@ use ZakharovAndrew\pages\models\Pages;
  */
 class Page extends Pages
 {
+    /**
+     * @var UploadedFile|null The newly uploaded Open Graph image. A kept seeded entry arrives here as a string until the controller replaces it with the upload.
+     */
+    public mixed $ogImageUpload = null;
+
+    public null|string $ogImageCrop = null;
+
+    public function attributes(): array
+    {
+        return array_merge(parent::attributes(), ['ogImageUpload', 'ogImageCrop']);
+    }
+
     public function rules(): array
     {
         return array_merge(parent::rules(), [
             [['title', 'content'], 'required'],
             [['title'], 'string', 'max' => 255],
+            [
+                ['ogImageUpload'],
+                'image',
+                'extensions' => ['jpg', 'jpeg', 'png', 'webp'],
+                'mimeTypes' => ['image/jpeg', 'image/png', 'image/webp'],
+                'maxSize' => 2000000,
+            ],
+            [['ogImageCrop'], 'string'],
         ]);
     }
 
@@ -31,6 +52,8 @@ class Page extends Pages
             'og_title' => 'OG Title',
             'og_description' => 'OG Description',
             'og_image' => 'OG Image',
+            'ogImageUpload' => 'Изображение для соцсетей (OpenGraph)',
+            'ogImageCrop' => 'Обрезка',
         ]);
     }
 }

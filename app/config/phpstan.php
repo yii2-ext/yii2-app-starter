@@ -13,14 +13,7 @@ use yii\web\UrlManager;
 use yii\web\User;
 
 return [
-    'params' => [
-        'adminEmail' => 'admin@domain.com',
-        'senderEmail' => 'noreply@domain.com',
-        'senderName' => 'Project Name',
-        'bsVersion' => '5.x',
-        'user.passwordResetTokenExpire' => 3600,
-        'user.passwordMinLength' => 8,
-    ],
+    'params' => require __DIR__ . '/params.php',
     'components' => [
         'db' => [
             'class' => Connection::class,

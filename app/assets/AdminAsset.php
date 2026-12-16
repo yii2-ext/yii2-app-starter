@@ -2,6 +2,7 @@
 
 namespace app\assets;
 
+use yii\bootstrap5\BootstrapPluginAsset;
 use yii\web\AssetBundle;
 
 /**
@@ -16,5 +17,6 @@ class AdminAsset extends AssetBundle
     ];
     public $depends = [
         AppAsset::class,
+        BootstrapPluginAsset::class,
     ];
 }

@@ -7,4 +7,9 @@ return [
     'bsVersion' => '5.x',
     'user.passwordResetTokenExpire' => 3600,
     'user.passwordMinLength' => 8,
+    'uploads' => [
+        'maxPixels' => 4194304,
+        'maxDimension' => 2048,
+        'maxInputBytes' => 2000000,
+    ],
 ];
