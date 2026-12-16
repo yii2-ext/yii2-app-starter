@@ -105,7 +105,7 @@ class GuestBookController extends Controller
             $model->fileUpload = UploadedFile::getInstance($model, 'fileUpload');
 
             if ($model->load($this->request->post()) && $model->save()) {
-                Yii::$app->session->setFlash('success', 'Спасибо за обращение мы с вами свяжемся');
+                Yii::$app->session->setFlash('success', Yii::t('app', 'Thank you for your application, we will contact you.'));
                 return $this->refresh();
             }
         } else {

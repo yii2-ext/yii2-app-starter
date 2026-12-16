@@ -49,7 +49,7 @@ class Guestbook extends AbstractActiveRecord
                 'match',
                 // The time picker widget submits HH:MM:SS even with showSeconds: false, so seconds are optional here.
                 'pattern' => '/^(0[89]|1[0-7]):[0-5]\d(:\d{2})?$|^18:00(:\d{2})?$/',
-                'message' => 'Укажите время в формате ЧЧ:ММ в пределах с 08:00 до 18:00.',
+                'message' => Yii::t('app', 'Enter the time in HH:MM format between 08:00 and 18:00.'),
                 'skipOnEmpty' => true,
             ],
             [
@@ -66,14 +66,14 @@ class Guestbook extends AbstractActiveRecord
     {
         return [
             'id' => '№',
-            'name' => 'Ваше имя',
-            'email' => 'Email',
-            'message' => 'Ваше сообщение',
-            'time' => 'Удобное время',
-            'file' => 'Файл',
-            'fileUpload' => 'Файл',
-            'created_at' => 'Создано',
-            'updated_at' => 'Обновлено',
+            'name' => Yii::t('app', 'Your name'),
+            'email' => Yii::t('app', 'Email'),
+            'message' => Yii::t('app', 'Your message'),
+            'time' => Yii::t('app', 'Preferred time'),
+            'file' => Yii::t('app', 'File'),
+            'fileUpload' => Yii::t('app', 'File'),
+            'created_at' => Yii::t('app', 'Created At'),
+            'updated_at' => Yii::t('app', 'Updated At'),
         ];
     }
 
@@ -102,7 +102,7 @@ class Guestbook extends AbstractActiveRecord
             $name = Yii::$app->security->generateRandomString() . '.' . $this->fileUpload->extension;
 
             if (!$this->fileUpload->saveAs($dir . '/' . $name)) {
-                $this->addError('fileUpload', 'Не удалось сохранить файл.');
+                $this->addError('fileUpload', Yii::t('app', 'Failed to save the file.'));
 
                 return false;
             }

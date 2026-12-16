@@ -5,10 +5,10 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var app\modules\guestbook\models\Guestbook $model */
 
-$this->title = 'Update Guestbook: ' . $model->name;
-$this->params['breadcrumbs'][] = ['label' => 'Guestbooks', 'url' => ['index']];
+$this->title = Yii::t('app', 'Update Guestbook: {name}', ['name' => $model->name]);
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Guestbooks'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = ['label' => $model->name, 'url' => ['view', 'id' => $model->id]];
-$this->params['breadcrumbs'][] = 'Update';
+$this->params['breadcrumbs'][] = Yii::t('app', 'Update');
 ?>
 <div class="guestbook-update">
 

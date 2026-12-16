@@ -5,18 +5,18 @@ use yii\bootstrap5\Html;
 /** @var yii\web\View $this */
 /** @var app\modules\admin\models\Page $model */
 
-$this->title = 'Новая страница';
-$this->params['breadcrumbs'][] = ['label' => 'Админка', 'url' => ['/admin']];
-$this->params['breadcrumbs'][] = ['label' => 'Страницы', 'url' => ['index']];
+$this->title = Yii::t('app', 'New page');
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Admin'), 'url' => ['/admin']];
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Pages'), 'url' => ['index']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="admin-page-head">
     <div>
-        <div class="admin-kicker">Управление · Контент</div>
-        <h1 class="admin-title">Новая страница</h1>
+        <div class="admin-kicker"><?= Html::encode(Yii::t('app', 'Management · Content')) ?></div>
+        <h1 class="admin-title"><?= Html::encode($this->title) ?></h1>
     </div>
-    <div><?= Html::a('К списку', ['index'], ['class' => 'btn btn-outline-secondary']) ?></div>
+    <div><?= Html::a(Yii::t('app', 'Back to list'), ['index'], ['class' => 'btn btn-outline-secondary']) ?></div>
 </div>
 
 <div class="card">

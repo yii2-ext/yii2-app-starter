@@ -48,7 +48,7 @@ class GuestbookController extends AdminController
         $model = $this->findModel($id);
 
         if ($model->load(Yii::$app->request->post()) && $model->save()) {
-            Yii::$app->session->setFlash('success', 'Обращение обновлено.');
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Application updated.'));
 
             return $this->redirect(['index']);
         }
@@ -59,7 +59,7 @@ class GuestbookController extends AdminController
     public function actionDelete(int $id): Response
     {
         $this->findModel($id)->delete();
-        Yii::$app->session->setFlash('success', 'Обращение удалено.');
+        Yii::$app->session->setFlash('success', Yii::t('app', 'Application deleted.'));
 
         return $this->redirect(['index']);
     }

@@ -2,6 +2,7 @@
 
 namespace app\modules\admin\models;
 
+use Yii;
 use yii\web\UploadedFile;
 use ZakharovAndrew\pages\models\Pages;
 
@@ -42,18 +43,18 @@ class Page extends Pages
     public function attributeLabels(): array
     {
         return array_merge(parent::attributeLabels(), [
-            'title' => 'Заголовок',
-            'url' => 'Адрес (url)',
-            'content' => 'Содержимое',
-            'create_at' => 'Создана',
-            'meta_title' => 'Meta Title',
-            'meta_description' => 'Meta Description',
-            'meta_keywords' => 'Meta Keywords',
-            'og_title' => 'OG Title',
-            'og_description' => 'OG Description',
-            'og_image' => 'OG Image',
-            'ogImageUpload' => 'Изображение для соцсетей (OpenGraph)',
-            'ogImageCrop' => 'Обрезка',
+            'title' => Yii::t('app', 'Title'),
+            'url' => Yii::t('app', 'Address (url)'),
+            'content' => Yii::t('app', 'Content'),
+            'create_at' => Yii::t('app', 'Created'),
+            'meta_title' => Yii::t('app', 'Meta Title'),
+            'meta_description' => Yii::t('app', 'Meta Description'),
+            'meta_keywords' => Yii::t('app', 'Meta Keywords'),
+            'og_title' => Yii::t('app', 'OG Title'),
+            'og_description' => Yii::t('app', 'OG Description'),
+            'og_image' => Yii::t('app', 'OG Image'),
+            'ogImageUpload' => Yii::t('app', 'Social media image (OpenGraph)'),
+            'ogImageCrop' => Yii::t('app', 'Crop'),
         ]);
     }
 }

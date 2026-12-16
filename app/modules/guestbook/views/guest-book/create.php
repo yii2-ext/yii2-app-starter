@@ -6,7 +6,7 @@ use yii\helpers\Html;
 /** @var yii\web\View $this */
 /** @var app\modules\guestbook\models\Guestbook $model */
 
-$this->title = 'Онлайн приемная';
+$this->title = Yii::t('app', 'Online reception');
 // $this->params['breadcrumbs'][] = ['label' => 'Guestbooks', 'url' => ['index']];
 // $this->params['breadcrumbs'][] = $this->title;
 ?>

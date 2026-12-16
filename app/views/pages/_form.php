@@ -36,30 +36,30 @@ $ogImage = $model->og_image !== null && $model->og_image !== '' ? $model->og_ima
 
         <div class="col-md-4">
             <div class="card">
-                <div class="card-header bg-primary text-white">SEO</div>
+                <div class="card-header bg-primary text-white"><?= Html::encode(Yii::t('app', 'SEO')) ?></div>
                 <div class="card-body">
                     <?= $form->field($model, 'meta_title')->textInput(['maxlength' => true])
-                        ->hint('Title for search engines (50-60 characters)') ?>
+                        ->hint(Yii::t('app', 'Title for search engines (50-60 characters)')) ?>
 
                     <?= $form->field($model, 'meta_description')->textarea(['rows' => 3])
-                        ->hint('Page description for search engines (150-160 characters)') ?>
+                        ->hint(Yii::t('app', 'Page description for search engines (150-160 characters)')) ?>
 
                     <?= $form->field($model, 'meta_keywords')->textInput(['maxlength' => true])
-                        ->hint('Comma-separated keywords') ?>
+                        ->hint(Yii::t('app', 'Comma-separated keywords')) ?>
 
                     <hr>
 
-                    <h5>Social Media (OpenGraph)</h5>
+                    <h5><?= Html::encode(Yii::t('app', 'Social Media (OpenGraph)')) ?></h5>
 
                     <?= $form->field($model, 'og_title')->textInput(['maxlength' => true])
-                        ->hint('Title for social networks') ?>
+                        ->hint(Yii::t('app', 'Title for social networks')) ?>
 
                     <?= $form->field($model, 'og_description')->textarea(['rows' => 3])
-                        ->hint('Description for social networks') ?>
+                        ->hint(Yii::t('app', 'Description for social networks')) ?>
 
                     <?php if ($ogImage !== null): ?>
                         <div class="mb-3">
-                            <div class="text-body-secondary small mb-1">Текущее изображение</div>
+                            <div class="text-body-secondary small mb-1"><?= Html::encode(Yii::t('app', 'Current image')) ?></div>
                             <?= Html::img($ogImage, [
                                 'alt' => basename((string) $ogImage),
                                 'class' => 'border rounded',
@@ -81,7 +81,7 @@ $ogImage = $model->og_image !== null && $model->og_image !== '' ? $model->og_ima
     </div>
 
     <div class="form-group mt-3">
-        <?= Html::submitButton('Сохранить', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton(Yii::t('app', 'Save'), ['class' => 'btn btn-success']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

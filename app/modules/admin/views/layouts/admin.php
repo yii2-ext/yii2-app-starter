@@ -34,26 +34,26 @@ $crumbs = $this->params['breadcrumbs'] ?? [];
                 <span class="admin-brand-tile"><i class="bi bi-shield-lock"></i></span>
                 <span>
                     <span class="admin-brand-name" id="adminSidebarLabel"><?= Html::encode(Yii::$app->name) ?></span>
-                    <span class="admin-brand-sub">панель управления</span>
+                    <span class="admin-brand-sub"><?= Html::encode(Yii::t('app', 'Control panel')) ?></span>
                 </span>
             </div>
-            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Закрыть"></button>
+            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="<?= Html::encode(Yii::t('app', 'Close')) ?>"></button>
         </div>
         <div class="offcanvas-body d-flex flex-column p-0">
             <div class="admin-brand d-none d-lg-flex">
                 <span class="admin-brand-tile"><i class="bi bi-shield-lock"></i></span>
                 <span>
                     <span class="admin-brand-name"><?= Html::encode(Yii::$app->name) ?></span>
-                    <span class="admin-brand-sub">панель управления</span>
+                    <span class="admin-brand-sub"><?= Html::encode(Yii::t('app', 'Control panel')) ?></span>
                 </span>
             </div>
-            <nav class="admin-nav flex-grow-1" aria-label="Разделы панели">
-                <div class="admin-nav-label">Управление</div>
+            <nav class="admin-nav flex-grow-1" aria-label="<?= Html::encode(Yii::t('app', 'Panel sections')) ?>">
+                <div class="admin-nav-label"><?= Html::encode(Yii::t('app', 'Management')) ?></div>
                 <a href="/admin/page/index" class="<?= $controllerId === 'page' ? 'active' : '' ?>"<?= $controllerId === 'page' ? ' aria-current="page"' : '' ?>>
-                    <i class="bi bi-file-earmark-text"></i>Страницы
+                    <i class="bi bi-file-earmark-text"></i><?= Html::encode(Yii::t('app', 'Pages')) ?>
                 </a>
                 <a href="/admin/guestbook/index" class="<?= $controllerId === 'guestbook' ? 'active' : '' ?>"<?= $controllerId === 'guestbook' ? ' aria-current="page"' : '' ?>>
-                    <i class="bi bi-inbox"></i>Обращения
+                    <i class="bi bi-inbox"></i><?= Html::encode(Yii::t('app', 'Applications')) ?>
                 </a>
             </nav>
             <div class="admin-sidebar-footer">yii2-app-starter · admin</div>
@@ -63,10 +63,10 @@ $crumbs = $this->params['breadcrumbs'] ?? [];
     <div class="admin-main flex-grow-1">
         <header class="admin-topbar">
             <div class="d-flex align-items-center gap-2 min-w-0">
-                <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-label="Меню">
+                <button class="btn btn-light d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#adminSidebar" aria-label="<?= Html::encode(Yii::t('app', 'Menu')) ?>">
                     <i class="bi bi-list"></i>
                 </button>
-                <nav class="admin-crumbs text-truncate" aria-label="Хлебные крошки">
+                <nav class="admin-crumbs text-truncate" aria-label="<?= Html::encode(Yii::t('app', 'Breadcrumbs')) ?>">
                     <?php foreach ($crumbs as $i => $crumb): ?>
                         <?php
                         $label = is_array($crumb) ? (string) ($crumb['label'] ?? '') : (string) $crumb;
@@ -87,9 +87,9 @@ $crumbs = $this->params['breadcrumbs'] ?? [];
                     <span class="d-none d-sm-inline text-body"><?= Html::encode($identity instanceof User ? $identity->username : '') ?></span>
                 </button>
                 <ul class="dropdown-menu dropdown-menu-end shadow-sm">
-                    <li><a class="dropdown-item" href="<?= Html::encode(Yii::$app->homeUrl) ?>"><i class="bi bi-box-arrow-up-right me-2"></i>На сайт</a></li>
+                    <li><a class="dropdown-item" href="<?= Html::encode(Yii::$app->homeUrl) ?>"><i class="bi bi-box-arrow-up-right me-2"></i><?= Html::encode(Yii::t('app', 'Go to the site')) ?></a></li>
                     <li><hr class="dropdown-divider"></li>
-                    <li><?= Html::a('<i class="bi bi-box-arrow-right me-2"></i>Выход', ['/user/default/logout'], ['class' => 'dropdown-item', 'data-method' => 'post']) ?></li>
+                    <li><?= Html::a('<i class="bi bi-box-arrow-right me-2"></i>' . Html::encode(Yii::t('app', 'Logout')), ['/user/default/logout'], ['class' => 'dropdown-item', 'data-method' => 'post']) ?></li>
                 </ul>
             </div>
         </header>

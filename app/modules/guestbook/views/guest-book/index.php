@@ -14,8 +14,8 @@ use app\modules\guestbook\models\Guestbook;
 
 
 
-$this->title = 'Обращения';
-$this->params['breadcrumbs'][] = 'Результаты';
+$this->title = Yii::t('app', 'Applications');
+$this->params['breadcrumbs'][] = Yii::t('app', 'Results');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="guestbook-index">
@@ -44,13 +44,13 @@ $this->params['breadcrumbs'][] = $this->title;
             ,
             'buttons' => [
                 'view' => function ($url, $model) {
-                    return Html::a('Просмотр', $url, ['class' => 'btn btn-primary']);
+                    return Html::a(Yii::t('app', 'View'), $url, ['class' => 'btn btn-primary']);
                 },
                 'update' => function ($url, $model) {
-                    return Html::a('Изменить', $url, ['class' => 'btn btn-success']);
+                    return Html::a(Yii::t('app', 'Update'), $url, ['class' => 'btn btn-success']);
                 },
                 'delete' => function ($url, $model) {
-                    return Html::a('Удалить', $url, ['class' => 'btn btn-danger']);
+                    return Html::a(Yii::t('app', 'Delete'), $url, ['class' => 'btn btn-danger']);
                 },
 
             ],

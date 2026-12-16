@@ -17,7 +17,7 @@ use yii\bootstrap5\Html;
     <?= $form->field($model, 'message')->textarea(['rows' => 8]) ?>
 
     <div class="mt-3">
-        <?= Html::submitButton('Сохранить', ['class' => 'btn btn-success']) ?>
+        <?= Html::submitButton(Yii::t('app', 'Save'), ['class' => 'btn btn-success']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>

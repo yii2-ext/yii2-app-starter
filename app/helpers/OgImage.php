@@ -40,7 +40,7 @@ class OgImage
             $path = (new FileSaver('@webroot/uploads/og'))->save($cropper->crop($file), 'og-' . bin2hex(random_bytes(8)));
         } catch (InvalidArgumentException | RuntimeException $exception) {
             Yii::error($exception, __METHOD__);
-            $model->addError('ogImageUpload', 'Не удалось обработать или сохранить изображение.');
+            $model->addError('ogImageUpload', Yii::t('app', 'Failed to process or save the image.'));
 
             return false;
         }

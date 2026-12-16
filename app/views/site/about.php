@@ -4,7 +4,7 @@
 
 use yii\helpers\Html;
 
-$this->title = 'О сайте';
+$this->title = Yii::t('app', 'About the site');
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 <div class="site-about">
@@ -27,6 +27,6 @@ $this->params['breadcrumbs'][] = $this->title;
 
         <hr />
         <p><a class="btn btn-primary" href="https://github.com/yii2-ext/yii2-app-starter">Repo Github</a> 
-         <a class="btn btn-secondary" href="https://sg43.ru">Разработчик</a></p>
+         <a class="btn btn-secondary" href="https://sg43.ru"><?= Html::encode(Yii::t('app', 'Developer')) ?></a></p>
     </div>
 </div>

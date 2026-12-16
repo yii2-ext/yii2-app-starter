@@ -10,16 +10,16 @@ use yii\grid\SerialColumn;
 /** @var app\modules\guestbook\models\GuestbookSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Обращения';
-$this->params['breadcrumbs'][] = ['label' => 'Админка', 'url' => ['/admin']];
+$this->title = Yii::t('app', 'Applications');
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Admin'), 'url' => ['/admin']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="admin-page-head">
     <div>
-        <div class="admin-kicker">Управление · Обращения</div>
-        <h1 class="admin-title">Обращения</h1>
-        <p class="admin-lead">Сообщения, оставленные посетителями в интернет-приемной.</p>
+        <div class="admin-kicker"><?= Html::encode(Yii::t('app', 'Management · Applications')) ?></div>
+        <h1 class="admin-title"><?= Html::encode($this->title) ?></h1>
+        <p class="admin-lead"><?= Html::encode(Yii::t('app', 'Messages left by visitors of the online reception.')) ?></p>
     </div>
 </div>
 
@@ -47,14 +47,14 @@ $this->params['breadcrumbs'][] = $this->title;
                             return Html::a(
                                 Html::tag('i', '', ['class' => 'bi bi-eye']),
                                 ['/admin/guestbook/view', 'id' => $model->id],
-                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => 'Просмотр']
+                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => Yii::t('app', 'View')]
                             );
                         },
                         'update' => function ($url, $model) {
                             return Html::a(
                                 Html::tag('i', '', ['class' => 'bi bi-pencil']),
                                 ['/admin/guestbook/update', 'id' => $model->id],
-                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => 'Изменить']
+                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => Yii::t('app', 'Update')]
                             );
                         },
                         'delete' => function ($url, $model) {
@@ -63,8 +63,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                 ['/admin/guestbook/delete', 'id' => $model->id],
                                 [
                                     'class' => 'btn btn-sm btn-outline-danger',
-                                    'title' => 'Удалить',
-                                    'data' => ['confirm' => 'Удалить обращение?', 'method' => 'post'],
+                                    'title' => Yii::t('app', 'Delete'),
+                                    'data' => ['confirm' => Yii::t('app', 'Delete this application?'), 'method' => 'post'],
                                 ]
                             );
                         },

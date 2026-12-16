@@ -44,7 +44,7 @@ class PageController extends AdminController
         $model = new Page();
 
         if ($this->loadPost($model) && $this->save($model)) {
-            Yii::$app->session->setFlash('success', 'Страница создана.');
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Page created.'));
 
             return $this->redirect(['index']);
         }
@@ -57,7 +57,7 @@ class PageController extends AdminController
         $model = $this->findModel($id);
 
         if ($this->loadPost($model) && $this->save($model)) {
-            Yii::$app->session->setFlash('success', 'Страница обновлена.');
+            Yii::$app->session->setFlash('success', Yii::t('app', 'Page updated.'));
 
             return $this->redirect(['index']);
         }
@@ -68,7 +68,7 @@ class PageController extends AdminController
     public function actionDelete(int $id): Response
     {
         $this->findModel($id)->delete();
-        Yii::$app->session->setFlash('success', 'Страница удалена.');
+        Yii::$app->session->setFlash('success', Yii::t('app', 'Page deleted.'));
 
         return $this->redirect(['index']);
     }

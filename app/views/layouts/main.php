@@ -40,19 +40,19 @@ $this->registerLinkTag(['rel' => 'icon', 'type' => 'image/x-icon', 'href' => Yii
         'options' => ['class' => 'navbar-expand-md navbar-dark bg-dark fixed-top']
     ]);
     $menuItems = [
-        ['label' => 'О проекте', 'url' => ['/site/about']],
-        ['label' => 'О сайте', 'url' => ['/pages/default/view', 'url' => 'about']],
-        ['label' => 'Обращения', 'url' => ['/guest-book/index']],
+        ['label' => Yii::t('app', 'About the project'), 'url' => ['/site/about']],
+        ['label' => Yii::t('app', 'About the site'), 'url' => ['/pages/default/view', 'url' => 'about']],
+        ['label' => Yii::t('app', 'Applications'), 'url' => ['/guest-book/index']],
     ];
     $identity = Yii::$app->user->identity;
     if ($identity instanceof \app\modules\user\models\User && $identity->hasRole(\app\modules\user\models\User::ROLE_ADMIN)) {
-        $menuItems[] = ['label' => 'Админка', 'url' => ['/admin']];
+        $menuItems[] = ['label' => Yii::t('app', 'Admin'), 'url' => ['/admin']];
     }
     if (Yii::$app->user->isGuest) {
-        $menuItems[] = ['label' => 'Вход', 'url' => ['/user/default/login']];
+        $menuItems[] = ['label' => Yii::t('app', 'Login'), 'url' => ['/user/default/login']];
     } else {
         $menuItems[] = [
-            'label' => 'Выход (' . Yii::$app->user->identity->username . ')',
+            'label' => Yii::t('app', 'Logout ({username})', ['username' => Yii::$app->user->identity->username]),
             'url' => ['/user/default/logout'],
             'linkOptions' => ['data-method' => 'post'],
         ];

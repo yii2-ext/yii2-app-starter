@@ -9,18 +9,18 @@ use yii\grid\SerialColumn;
 /** @var ZakharovAndrew\pages\models\PagesSearch $searchModel */
 /** @var yii\data\ActiveDataProvider $dataProvider */
 
-$this->title = 'Страницы';
-$this->params['breadcrumbs'][] = ['label' => 'Админка', 'url' => ['/admin']];
+$this->title = Yii::t('app', 'Pages');
+$this->params['breadcrumbs'][] = ['label' => Yii::t('app', 'Admin'), 'url' => ['/admin']];
 $this->params['breadcrumbs'][] = $this->title;
 ?>
 
 <div class="admin-page-head">
     <div>
-        <div class="admin-kicker">Управление · Контент</div>
-        <h1 class="admin-title">Страницы</h1>
-        <p class="admin-lead">Страницы сайта в том виде, в котором их видит посетитель.</p>
+        <div class="admin-kicker"><?= Html::encode(Yii::t('app', 'Management · Content')) ?></div>
+        <h1 class="admin-title"><?= Html::encode($this->title) ?></h1>
+        <p class="admin-lead"><?= Html::encode(Yii::t('app', 'Site pages as visitors see them.')) ?></p>
     </div>
-    <div><?= Html::a('<i class="bi bi-plus-lg me-1"></i>Добавить', ['create'], ['class' => 'btn btn-primary']) ?></div>
+    <div><?= Html::a('<i class="bi bi-plus-lg me-1"></i>' . Html::encode(Yii::t('app', 'Add')), ['create'], ['class' => 'btn btn-primary']) ?></div>
 </div>
 
 <div class="card">
@@ -42,14 +42,14 @@ $this->params['breadcrumbs'][] = $this->title;
                             return Html::a(
                                 Html::tag('i', '', ['class' => 'bi bi-eye']),
                                 ['/pages/default/view', 'url' => $model->url],
-                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => 'Открыть на сайте']
+                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => Yii::t('app', 'Open on the site')]
                             );
                         },
                         'update' => function ($url, $model) {
                             return Html::a(
                                 Html::tag('i', '', ['class' => 'bi bi-pencil']),
                                 ['/admin/page/update', 'id' => $model->id],
-                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => 'Изменить']
+                                ['class' => 'btn btn-sm btn-outline-secondary', 'title' => Yii::t('app', 'Update')]
                             );
                         },
                         'delete' => function ($url, $model) {
@@ -58,8 +58,8 @@ $this->params['breadcrumbs'][] = $this->title;
                                 ['/admin/page/delete', 'id' => $model->id],
                                 [
                                     'class' => 'btn btn-sm btn-outline-danger',
-                                    'title' => 'Удалить',
-                                    'data' => ['confirm' => 'Удалить страницу?', 'method' => 'post'],
+                                    'title' => Yii::t('app', 'Delete'),
+                                    'data' => ['confirm' => Yii::t('app', 'Delete this page?'), 'method' => 'post'],
                                 ]
                             );
                         },
