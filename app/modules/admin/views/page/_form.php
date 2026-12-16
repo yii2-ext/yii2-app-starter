@@ -15,16 +15,30 @@ $ogImage = $model->og_image !== null && $model->og_image !== '' ? $model->og_ima
 <div class="page-form">
     <?php $form = ActiveForm::begin(['options' => ['enctype' => 'multipart/form-data']]); ?>
 
-    <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
-    <?= $form->field($model, 'url')->textInput(['maxlength' => true, 'placeholder' => 'оставьте пустым для авто из заголовка']) ?>
-    <?= $form->field($model, 'content')->textarea(['rows' => 12]) ?>
+    <ul class="nav nav-tabs" role="tablist">
+        <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="page-tab-main" type="button" role="tab"
+                    data-bs-toggle="tab" data-bs-target="#page-pane-main"
+                    aria-controls="page-pane-main" aria-selected="true">
+                <?= Html::tag('i', '', ['class' => 'bi bi-file-earmark-text me-1']) ?><?= Html::encode(Yii::t('app', 'Basic fields')) ?>
+            </button>
+        </li>
+        <li class="nav-item" role="presentation">
+            <button class="nav-link" id="page-tab-seo" type="button" role="tab"
+                    data-bs-toggle="tab" data-bs-target="#page-pane-seo"
+                    aria-controls="page-pane-seo" aria-selected="false">
+                <?= Html::tag('i', '', ['class' => 'bi bi-sliders2 me-1']) ?><?= Html::encode(Yii::t('app', 'Meta / OG fields')) ?>
+            </button>
+        </li>
+    </ul>
 
-    <button class="btn btn-link px-0" type="button" data-bs-toggle="collapse" data-bs-target="#page-seo"
-            aria-expanded="false" aria-controls="page-seo">
-        <?= Html::tag('i', '', ['class' => 'bi bi-sliders2 me-1']) ?>Meta / OG поля
-    </button>
-    <div class="collapse" id="page-seo">
-        <div class="card card-body mb-3">
+    <div class="tab-content">
+        <div class="tab-pane fade show active pt-3" id="page-pane-main" role="tabpanel" aria-labelledby="page-tab-main">
+            <?= $form->field($model, 'title')->textInput(['maxlength' => true]) ?>
+            <?= $form->field($model, 'url')->textInput(['maxlength' => true, 'placeholder' => Yii::t('app', 'Leave empty to auto-generate from the title')]) ?>
+            <?= $form->field($model, 'content')->textarea(['rows' => 12]) ?>
+        </div>
+        <div class="tab-pane fade pt-3" id="page-pane-seo" role="tabpanel" aria-labelledby="page-tab-seo">
             <?= $form->field($model, 'meta_title')->textInput(['maxlength' => 200]) ?>
             <?= $form->field($model, 'meta_description')->textInput(['maxlength' => 200]) ?>
             <?= $form->field($model, 'meta_keywords')->textInput(['maxlength' => 255]) ?>
@@ -32,7 +46,7 @@ $ogImage = $model->og_image !== null && $model->og_image !== '' ? $model->og_ima
             <?= $form->field($model, 'og_description')->textInput(['maxlength' => 200]) ?>
             <?php if ($ogImage !== null): ?>
                 <div class="mb-3">
-                    <div class="text-body-secondary small mb-1">Текущее изображение</div>
+                    <div class="text-body-secondary small mb-1"><?= Html::encode(Yii::t('app', 'Current image')) ?></div>
                     <?= Html::img($ogImage, [
                         'alt' => basename((string) $ogImage),
                         'class' => 'border rounded',
@@ -52,7 +66,7 @@ $ogImage = $model->og_image !== null && $model->og_image !== '' ? $model->og_ima
     </div>
 
     <div class="mt-3">
-        <?= Html::submitButton('Сохранить', ['class' => 'btn btn-primary']) ?>
+        <?= Html::submitButton(Yii::t('app', 'Save'), ['class' => 'btn btn-primary']) ?>
     </div>
 
     <?php ActiveForm::end(); ?>
