@@ -6,6 +6,7 @@ use app\modules\guestbook\Module as GuestbookModule;
 use app\modules\user\Module;
 use yii\helpers\ArrayHelper;
 use yii\symfonymailer\Mailer;
+use yii2\ext\rbac\Module as RbacModule;
 
 $params = require __DIR__ . '/params.php';
 $db = require __DIR__ . '/db.php';
@@ -36,6 +37,10 @@ $config = [
         ],
         'cache' => [
             'class' => 'yii\caching\FileCache',
+        ],
+        'authManager' => [
+            'class' => 'yii\rbac\DbManager',
+            'defaultRoles' => ['user'],
         ],
         'mailer' => [
             'class' => Mailer::class,
@@ -127,6 +132,14 @@ $config = [
         ],
         'admin' => [
             'class' => AdminModule::class,
+            // The layout of the admin module is inherited by every controller of the
+            // module and of its submodules, including the RBAC screens.
+            'layout' => 'admin',
+            'modules' => [
+                'rbac' => [
+                    'class' => RbacModule::class,
+                ],
+            ],
         ],
         'guestbook' => [
             'class' => GuestbookModule::class,

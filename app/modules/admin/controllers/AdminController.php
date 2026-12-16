@@ -2,14 +2,12 @@
 
 namespace app\modules\admin\controllers;
 
-use app\modules\user\models\User;
-use Yii;
 use yii\filters\AccessControl;
 use yii\web\Controller;
 
 /**
  * Base controller for the admin panel: renders the two-column admin layout and
- * allows only authenticated users with the admin role.
+ * allows only users holding the RBAC `admin` role.
  */
 class AdminController extends Controller
 {
@@ -26,12 +24,7 @@ class AdminController extends Controller
                 'rules' => [
                     [
                         'allow' => true,
-                        'roles' => ['@'],
-                        'matchCallback' => function (): bool {
-                            $user = Yii::$app->user;
-
-                            return !$user->isGuest && $user->identity instanceof User && $user->identity->hasRole(User::ROLE_ADMIN);
-                        },
+                        'roles' => ['admin'],
                     ],
                 ],
             ],

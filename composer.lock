@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "119dafe7660d846e9246d0831aba0cab",
+    "content-hash": "2d507bb47dd46235918cbe6946f5dbf1",
     "packages": [
         {
             "name": "cebe/markdown",
@@ -3984,6 +3984,102 @@
             "published-time": "2026-11-23T00:53:16+00:00"
         },
         {
+            "name": "yii2-ext/rbac",
+            "version": "dev-main",
+            "dist": {
+                "type": "path",
+                "url": "../yii2-ext-rbac",
+                "reference": "d3711adac9f1ebefa93f882add7361b2476496fd"
+            },
+            "require": {
+                "php": ">=8.3",
+                "yiisoft/yii2": "^22.0@dev",
+                "yiisoft/yii2-bootstrap5": "^22.0@dev"
+            },
+            "require-dev": {
+                "infection/infection": "^0.35",
+                "maglnet/composer-require-checker": "^4.1",
+                "php-forge/coding-standard": "^0.3",
+                "phpstan/extension-installer": "^1.4",
+                "phpstan/phpstan-phpunit": "^2.0",
+                "phpstan/phpstan-strict-rules": "^2.0.3",
+                "phpunit/phpunit": "^12.5",
+                "yii2-extensions/phpstan": "^0.6"
+            },
+            "type": "yii2-extension",
+            "extra": {
+                "branch-alias": {
+                    "dev-main": "1.0.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "yii2\\ext\\rbac\\": "src"
+                }
+            },
+            "autoload-dev": {
+                "psr-4": {
+                    "yii2\\ext\\rbac\\tests\\": "tests"
+                }
+            },
+            "scripts": {
+                "actionlint": [
+                    "actionlint"
+                ],
+                "check-dependencies": [
+                    "composer-require-checker check"
+                ],
+                "ecs": [
+                    "ecs check --fix"
+                ],
+                "ecs-check": [
+                    "ecs check --ansi"
+                ],
+                "mutation": [
+                    "Composer\\Config::disableProcessTimeout",
+                    "@php -d memory_limit=-1 vendor/bin/infection"
+                ],
+                "mutation-static": [
+                    "@mutation --static-analysis-tool=phpstan"
+                ],
+                "rector": [
+                    "rector process"
+                ],
+                "rector-check": [
+                    "rector process --dry-run"
+                ],
+                "static": [
+                    "phpstan --memory-limit=-1"
+                ],
+                "tests": [
+                    "phpunit"
+                ],
+                "zizmor": [
+                    "zizmor --persona=pedantic .github"
+                ]
+            },
+            "license": [
+                "BSD-3-Clause"
+            ],
+            "description": "RBAC management module for Yii2 22 with Bootstrap 5 admin UI: roles, permissions and assignments CRUD, adapted from yii2mod/yii2-rbac",
+            "homepage": "https://github.com/yii2-ext/rbac",
+            "keywords": [
+                "access-control",
+                "admin",
+                "extension",
+                "rbac",
+                "yii2"
+            ],
+            "support": {
+                "issues": "https://github.com/yii2-ext/rbac/issues",
+                "source": "https://github.com/yii2-ext/rbac"
+            },
+            "transport-options": {
+                "symlink": true,
+                "relative": true
+            }
+        },
+        {
             "name": "yii2-extensions/csv-export",
             "version": "dev-main",
             "source": {
@@ -5884,6 +5980,7 @@
     "aliases": [],
     "minimum-stability": "dev",
     "stability-flags": {
+        "yii2-ext/rbac": 20,
         "yii2-extensions/csv-export": 20,
         "yiisoft/yii2": 20,
         "yiisoft/yii2-bootstrap5": 20,

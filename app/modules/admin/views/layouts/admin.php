@@ -15,6 +15,7 @@ $this->registerMetaTag(['name' => 'robots', 'content' => 'noindex, nofollow']);
 
 $identity = Yii::$app->user->identity;
 $controllerId = Yii::$app->controller->id;
+$isRbac = str_starts_with(Yii::$app->controller->module->uniqueId, 'admin/rbac');
 $crumbs = $this->params['breadcrumbs'] ?? [];
 ?>
 <?php $this->beginPage() ?>
@@ -55,6 +56,18 @@ $crumbs = $this->params['breadcrumbs'] ?? [];
                 <a href="/admin/guestbook/index" class="<?= $controllerId === 'guestbook' ? 'active' : '' ?>"<?= $controllerId === 'guestbook' ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-inbox"></i><?= Html::encode(Yii::t('app', 'Applications')) ?>
                 </a>
+                <?php if (Yii::$app->user->can('rbac.manage')): ?>
+                    <div class="admin-nav-label"><?= Html::encode(Yii::t('app', 'Access')) ?></div>
+                    <a href="/admin/rbac/role/index" class="<?= $isRbac && $controllerId === 'role' ? 'active' : '' ?>"<?= $isRbac && $controllerId === 'role' ? ' aria-current="page"' : '' ?>>
+                        <i class="bi bi-person-badge"></i><?= Html::encode(Yii::t('app', 'Roles')) ?>
+                    </a>
+                    <a href="/admin/rbac/permission/index" class="<?= $isRbac && $controllerId === 'permission' ? 'active' : '' ?>"<?= $isRbac && $controllerId === 'permission' ? ' aria-current="page"' : '' ?>>
+                        <i class="bi bi-key"></i><?= Html::encode(Yii::t('app', 'Permissions')) ?>
+                    </a>
+                    <a href="/admin/rbac/assignment/index" class="<?= $isRbac && $controllerId === 'assignment' ? 'active' : '' ?>"<?= $isRbac && $controllerId === 'assignment' ? ' aria-current="page"' : '' ?>>
+                        <i class="bi bi-person-gear"></i><?= Html::encode(Yii::t('app', 'Assignments')) ?>
+                    </a>
+                <?php endif; ?>
             </nav>
             <div class="admin-sidebar-footer">yii2-app-starter · admin</div>
         </div>

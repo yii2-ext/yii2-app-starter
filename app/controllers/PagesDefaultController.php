@@ -5,6 +5,7 @@ namespace app\controllers;
 use app\helpers\OgImage;
 use app\modules\admin\models\Page;
 use Yii;
+use yii\filters\AccessControl;
 use yii\web\NotFoundHttpException;
 use yii\web\Response;
 use yii\web\UploadedFile;
@@ -14,9 +15,28 @@ use ZakharovAndrew\pages\controllers\DefaultController;
  * Front-end page CRUD. Extends the vendor pages controller but swaps the create and update
  * actions to the shared {@see Page} model so the Open Graph field is a FilePond upload,
  * consistent with the admin panel.
+ *
+ * Viewing pages is public; the listing and the CRUD actions require the corresponding
+ * RBAC permissions granted by the seeded roles.
  */
 class PagesDefaultController extends DefaultController
 {
+    public function behaviors(): array
+    {
+        return [
+            'access' => [
+                'class' => AccessControl::class,
+                'rules' => [
+                    ['allow' => true, 'actions' => ['view'], 'roles' => ['?', '@']],
+                    ['allow' => true, 'actions' => ['index'], 'roles' => ['admin']],
+                    ['allow' => true, 'actions' => ['create'], 'roles' => ['page.create']],
+                    ['allow' => true, 'actions' => ['update'], 'roles' => ['page.update']],
+                    ['allow' => true, 'actions' => ['delete'], 'roles' => ['page.delete']],
+                ],
+            ],
+        ];
+    }
+
     public function actionCreate(): string|Response
     {
         $model = new Page();

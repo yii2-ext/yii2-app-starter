@@ -30,6 +30,10 @@ $config = [
             ],
         ],
         'db' => $db,
+        'authManager' => [
+            'class' => 'yii\rbac\DbManager',
+            'defaultRoles' => ['user'],
+        ],
     ],
     'controllerMap' => [
         'migrate' => [
@@ -38,6 +42,7 @@ $config = [
                 '@app/migrations',
                 '@app/modules/user/migrations',
                 '@vendor/zakharov-andrew/yii2-pages/migrations',
+                '@yii/rbac/migrations',
             ],
         ],
     ],
