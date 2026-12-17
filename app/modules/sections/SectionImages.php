@@ -67,6 +67,29 @@ class SectionImages
     }
 
     /**
+     * Copies every image file referenced by the copy into new files owned by it,
+     * so deleting either section later does not remove the files of the other.
+     */
+    public static function duplicateFiles(Section $copy): void
+    {
+        $type = SectionTypes::get((int) $copy->type);
+        if ($type === null) {
+            return;
+        }
+
+        foreach ($type->attributes as $attribute) {
+            if ($attribute->kind === SectionAttribute::KIND_IMAGE) {
+                $value = $copy->attributeValues[$attribute->handle] ?? null;
+                if (is_string($value) && $value !== '') {
+                    $copy->attributeValues[$attribute->handle] = self::copyStoredFile($value);
+                }
+            } elseif ($attribute->kind === SectionAttribute::KIND_IMAGES) {
+                $copy->attributeValues[$attribute->handle] = array_map(self::copyStoredFile(...), $copy->listAttribute($attribute->handle));
+            }
+        }
+    }
+
+    /**
      * Deletes the image files referenced by the section attribute values.
      */
     public static function deleteFiles(Section $model): void
@@ -113,6 +136,33 @@ class SectionImages
         }
 
         return '/uploads/sections/' . basename($path);
+    }
+
+    /**
+     * Copies one stored image into a new file and returns the copy's URL; on any failure
+     * the original URL is returned unchanged.
+     */
+    private static function copyStoredFile(string $url): string
+    {
+        $old = Yii::getAlias('@webroot' . $url);
+        $directory = realpath(Yii::getAlias('@webroot/uploads/sections'));
+        $real = realpath($old);
+
+        if ($directory === false || $real === false || !is_file($real) || !str_starts_with($real, $directory)) {
+            return $url;
+        }
+
+        $extension = pathinfo($real, PATHINFO_EXTENSION);
+        $name = 'section-' . bin2hex(random_bytes(8)) . ($extension === '' ? '' : '.' . $extension);
+        $target = $directory . DIRECTORY_SEPARATOR . $name;
+
+        if (!@copy($real, $target)) {
+            Yii::error('Failed to copy the section image: ' . $old, __METHOD__);
+
+            return $url;
+        }
+
+        return '/uploads/sections/' . $name;
     }
 
     /**

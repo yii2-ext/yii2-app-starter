@@ -18,6 +18,7 @@ use yii\web\UploadedFile;
  * @property string $content
  * @property string $slug
  * @property string $attributes
+ * @property int|null $status
  */
 class Section extends ActiveRecord
 {
@@ -27,6 +28,9 @@ class Section extends ActiveRecord
     public const int TYPE_ACCORDION = 4;
     public const int TYPE_CTA = 5;
     public const int TYPE_GALLERY = 6;
+
+    public const int STATUS_DRAFT = 0;
+    public const int STATUS_PUBLISHED = 1;
 
     /**
      * @var array<array-key, mixed> Decoded `attributes` JSON, keyed by attribute handle.
@@ -65,7 +69,8 @@ class Section extends ActiveRecord
 
         return [
             [['page_id', 'type'], 'required'],
-            [['page_id', 'position', 'type'], 'integer'],
+            [['page_id', 'position', 'type', 'status'], 'integer'],
+            [['status'], 'in', 'range' => [self::STATUS_DRAFT, self::STATUS_PUBLISHED]],
             [['type'], function (): void {
                 if (!SectionTypes::exists((int) $this->type)) {
                     $this->addError('type', Yii::t('app', 'The selected section type is invalid.'));
@@ -89,6 +94,7 @@ class Section extends ActiveRecord
         return [
             'position' => Yii::t('app', 'Position'),
             'type' => Yii::t('app', 'Type'),
+            'status' => Yii::t('app', 'Status'),
             'name' => Yii::t('app', 'Section name'),
             'content' => Yii::t('app', 'Section content'),
             'slug' => Yii::t('app', 'Slug (HTML id)'),

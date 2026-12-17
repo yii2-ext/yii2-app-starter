@@ -46,14 +46,40 @@ $count = count($sections);
                 ],
                 'name',
                 [
+                    'attribute' => 'status',
+                    'label' => Yii::t('app', 'Status'),
+                    'format' => 'raw',
+                    'value' => static fn (Section $model): string => (int) $model->status === Section::STATUS_PUBLISHED
+                        ? Html::tag('span', Html::encode(Yii::t('app', 'Published')), ['class' => 'badge bg-success'])
+                        : Html::tag('span', Html::encode(Yii::t('app', 'Draft')), ['class' => 'badge bg-secondary']),
+                ],
+                [
                     'class' => ActionColumn::class,
-                    'template' => '{update} {delete} {move-up} {move-down}',
+                    'template' => '{update} {duplicate} {status} {delete} {move-up} {move-down}',
                     'buttons' => [
                         'update' => static fn ($url, $model): string => Html::a(
                             Html::tag('i', '', ['class' => 'bi bi-pencil']),
                             ['update', 'id' => $model->id, 'page_id' => $model->page_id],
                             ['class' => 'btn btn-sm btn-outline-secondary', 'title' => Yii::t('app', 'Update')],
                         ),
+                        'duplicate' => static fn ($url, $model): string => Html::a(
+                            Html::tag('i', '', ['class' => 'bi bi-copy']),
+                            ['duplicate', 'id' => $model->id, 'page_id' => $model->page_id],
+                            ['class' => 'btn btn-sm btn-outline-secondary', 'title' => Yii::t('app', 'Duplicate'), 'data' => ['method' => 'post']],
+                        ),
+                        'status' => static function ($url, $model): string {
+                            $published = (int) $model->status === Section::STATUS_PUBLISHED;
+
+                            return Html::a(
+                                Html::tag('i', '', ['class' => $published ? 'bi bi-eye' : 'bi bi-eye-slash']),
+                                ['toggle-status', 'id' => $model->id, 'page_id' => $model->page_id],
+                                [
+                                    'class' => 'btn btn-sm btn-outline-secondary',
+                                    'title' => Yii::t('app', $published ? 'Unpublish' : 'Publish'),
+                                    'data' => ['method' => 'post'],
+                                ],
+                            );
+                        },
                         'delete' => static fn ($url, $model): string => Html::a(
                             Html::tag('i', '', ['class' => 'bi bi-trash']),
                             ['delete', 'id' => $model->id, 'page_id' => $model->page_id],

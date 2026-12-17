@@ -6,7 +6,7 @@ use yii\base\Widget;
 use yii\bootstrap5\Html;
 
 /**
- * Renders the ordered stack of a page's sections. Consecutive sections sharing one
+ * Renders the ordered stack of the published sections of a page. Consecutive sections sharing one
  * type are grouped and passed to that type's view file together in a single render
  * call. A page with no sections renders its legacy {@see $fallback} content unchanged.
  */
@@ -25,7 +25,7 @@ class SectionRenderer extends Widget
     public function run(): string
     {
         $sections = Section::find()
-            ->where(['page_id' => $this->pageId])
+            ->where(['page_id' => $this->pageId, 'status' => Section::STATUS_PUBLISHED])
             ->orderBy(['position' => SORT_ASC])
             ->all();
 

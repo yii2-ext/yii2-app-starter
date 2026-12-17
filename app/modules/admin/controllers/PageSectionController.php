@@ -6,6 +6,7 @@ use app\modules\admin\models\Page;
 use app\modules\sections\Section;
 use app\modules\sections\SectionImages;
 use app\modules\sections\SectionTypes;
+use RuntimeException;
 use Throwable;
 use Yii;
 use yii\data\ArrayDataProvider;
@@ -28,8 +29,10 @@ class PageSectionController extends AdminController
                 'class' => VerbFilter::class,
                 'actions' => [
                     'delete' => ['POST'],
+                    'duplicate' => ['POST'],
                     'move-up' => ['POST'],
                     'move-down' => ['POST'],
+                    'toggle-status' => ['POST'],
                 ],
             ],
             'permission' => [
@@ -57,6 +60,7 @@ class PageSectionController extends AdminController
     {
         $page = $this->findPage($page_id);
         $model = new Section();
+        $model->status = Section::STATUS_PUBLISHED;
         $isPost = Yii::$app->request->getIsPost();
 
         if ($isPost) {
@@ -125,6 +129,65 @@ class PageSectionController extends AdminController
     public function actionMoveDown(int $id): Response
     {
         return $this->move($id, false);
+    }
+
+    /**
+     * Copies the section right after it, shifting the rest of the stack down. Image files
+     * are copied too, so both sections keep their own files.
+     */
+    public function actionDuplicate(int $id): Response
+    {
+        $model = $this->findModel($id);
+        $pageId = (int) $model->page_id;
+
+        $transaction = Yii::$app->db->beginTransaction();
+
+        try {
+            // Highest position first: the unique (page_id, position) index must never see a collision.
+            foreach (array_reverse($this->findSections($pageId)) as $section) {
+                if ((int) $section->position > (int) $model->position) {
+                    $section->position = (int) $section->position + 1;
+                    $section->save(false);
+                }
+            }
+
+            $copy = new Section();
+            $copy->page_id = $pageId;
+            $copy->type = $model->type;
+            $copy->status = $model->status;
+            $copy->name = $model->name;
+            $copy->content = $model->content;
+            $copy->slug = $this->uniqueSlug($model, $pageId);
+            $copy->position = (int) $model->position + 1;
+            $copy->attributeValues = $model->attributeValues;
+
+            SectionImages::duplicateFiles($copy);
+
+            if ($copy->save() === false) {
+                throw new RuntimeException('The section copy could not be saved.');
+            }
+
+            $transaction->commit();
+        } catch (Throwable $exception) {
+            $transaction->rollBack();
+
+            throw $exception;
+        }
+
+        Yii::$app->session->setFlash('success', Yii::t('app', 'Section duplicated.'));
+
+        return $this->redirect(['index', 'page_id' => $pageId]);
+    }
+
+    public function actionToggleStatus(int $id): Response
+    {
+        $model = $this->findModel($id);
+        $pageId = (int) $model->page_id;
+
+        $model->status = (int) $model->status === Section::STATUS_PUBLISHED ? Section::STATUS_DRAFT : Section::STATUS_PUBLISHED;
+        $model->save(false);
+
+        return $this->redirect(['index', 'page_id' => $pageId]);
     }
 
     /**
@@ -205,6 +268,27 @@ class PageSectionController extends AdminController
     private function findSections(int $pageId): array
     {
         return Section::find()->where(['page_id' => $pageId])->orderBy(['position' => SORT_ASC])->all();
+    }
+
+    /**
+     * Builds a slug unique within the page for a duplicate of the source: `-copy`,
+     * or `-copy-2`, `-copy-3` and so on while taken.
+     */
+    private function uniqueSlug(Section $source, int $pageId): string
+    {
+        $slug = $source->slug;
+        if ($slug === '') {
+            return '';
+        }
+
+        $candidate = $slug . '-copy';
+        $suffix = 2;
+        while (Section::find()->where(['page_id' => $pageId, 'slug' => $candidate])->exists()) {
+            $candidate = $slug . '-copy-' . $suffix;
+            $suffix++;
+        }
+
+        return $candidate;
     }
 
     private function nextPosition(int $pageId): int
