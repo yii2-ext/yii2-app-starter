@@ -16,7 +16,10 @@ $this->params['breadcrumbs'][] = $this->title;
         <div class="admin-kicker"><?= Html::encode(Yii::t('app', 'Management · Content')) ?></div>
         <h1 class="admin-title"><?= Html::encode($this->title) ?></h1>
     </div>
-    <div><?= Html::a(Yii::t('app', 'Back to list'), ['index'], ['class' => 'btn btn-outline-secondary']) ?></div>
+    <div class="d-flex gap-2">
+        <?= Html::a(Yii::t('app', 'Sections'), ['page-section/index', 'page_id' => $model->id], ['class' => 'btn btn-outline-secondary']) ?>
+        <?= Html::a(Yii::t('app', 'Back to list'), ['index'], ['class' => 'btn btn-outline-secondary']) ?>
+    </div>
 </div>
 
 <div class="card">

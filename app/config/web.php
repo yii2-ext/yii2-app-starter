@@ -3,6 +3,7 @@
 use app\controllers\PagesDefaultController;
 use app\modules\admin\Module as AdminModule;
 use app\modules\guestbook\Module as GuestbookModule;
+use app\modules\sections\Module as SectionsModule;
 use app\modules\user\Module;
 use yii\helpers\ArrayHelper;
 use yii\symfonymailer\Mailer;
@@ -143,6 +144,9 @@ $config = [
         ],
         'guestbook' => [
             'class' => GuestbookModule::class,
+        ],
+        'sections' => [
+            'class' => SectionsModule::class,
         ],
     ],
     'params' => $params,

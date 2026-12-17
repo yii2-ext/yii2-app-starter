@@ -28,7 +28,10 @@ Yii::$app->view->registerLinkTag([
         <h1><?= Html::encode($this->title) ?></h1>
     <?php } ?>
 
-    <p><?= $model->content; ?></p>
+    <?= \app\modules\sections\SectionRenderer::widget([
+        'pageId' => $model->id,
+        'fallback' => $model->content,
+    ]) ?>
 </div>
 <?php if (Yii::$app->user->can(User::ROLE_ADMIN)) { ?>
     <p>
