@@ -72,7 +72,6 @@ $crumbs = $this->params['breadcrumbs'] ?? [];
                     </a>
                 <?php endif; ?>
             </nav>
-            <div class="admin-sidebar-footer">yii2-app-starter · admin</div>
         </div>
     </aside>
 

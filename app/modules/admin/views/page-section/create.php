@@ -32,7 +32,7 @@ $this->params['breadcrumbs'][] = $this->title;
             <div class="d-flex flex-wrap gap-2">
                 <?php foreach (SectionTypes::all() as $type): ?>
                     <?php if ($type->isVisible()): ?>
-                        <?= Html::a(Yii::t('app', $type->label), ['create', 'page_id' => $page->id, 'type' => $type->type], ['class' => 'btn btn-outline-primary']) ?>
+                        <?= Html::a(Yii::t('app', $type->label), ['create', 'page_id' => $page->id, 'type' => $type->type], ['class' => 'btn btn-outline-success']) ?>
                     <?php endif; ?>
                 <?php endforeach; ?>
             </div>

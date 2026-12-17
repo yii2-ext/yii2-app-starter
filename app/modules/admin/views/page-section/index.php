@@ -28,7 +28,7 @@ $count = count($sections);
         <h1 class="admin-title"><?= Html::encode($this->title) ?>: <?= Html::encode($page->title) ?></h1>
         <p class="admin-lead"><a href="<?= Html::encode(Url::to(['/pages/default/view', 'url' => $page->url])) ?>"><?= Html::encode(Yii::t('app', 'Back to page')) ?></a></p>
     </div>
-    <div><?= Html::a('<i class="bi bi-plus-lg me-1"></i>' . Html::encode(Yii::t('app', 'Add section')), ['create', 'page_id' => $page->id], ['class' => 'btn btn-primary']) ?></div>
+    <div><?= Html::a('<i class="bi bi-plus-lg me-1"></i>' . Html::encode(Yii::t('app', 'Add section')), ['create', 'page_id' => $page->id], ['class' => 'btn btn-success']) ?></div>
 </div>
 
 <div class="card">

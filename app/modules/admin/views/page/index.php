@@ -20,7 +20,7 @@ $this->params['breadcrumbs'][] = $this->title;
         <h1 class="admin-title"><?= Html::encode($this->title) ?></h1>
         <p class="admin-lead"><?= Html::encode(Yii::t('app', 'Site pages as visitors see them.')) ?></p>
     </div>
-    <div><?= Html::a('<i class="bi bi-plus-lg me-1"></i>' . Html::encode(Yii::t('app', 'Add')), ['create'], ['class' => 'btn btn-primary']) ?></div>
+    <div><?= Html::a('<i class="bi bi-plus-lg me-1"></i>' . Html::encode(Yii::t('app', 'Add')), ['create'], ['class' => 'btn btn-success']) ?></div>
 </div>
 
 <div class="card">
