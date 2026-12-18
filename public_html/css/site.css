@@ -86,3 +86,18 @@ a.desc:after {
 .form-group {
     margin-bottom: 1rem;
 }
+
+/*
+ * FilePond preview sizing. The entry list part is reachable through ::part();
+ * multiple uploads render as a grid of thumbnails, a single upload gets a
+ * width cap so one preview cannot take over the form.
+ */
+file-pond[name$="[]"]::part(entry-list) {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+    gap: .5em;
+}
+
+file-pond:not([name$="[]"])::part(entry-list) {
+    max-width: 320px;
+}
