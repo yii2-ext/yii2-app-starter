@@ -62,6 +62,7 @@ return [
     'Created At' => 'Создано',
     'Created by' => 'Кем загружен',
     'Crop' => 'Обрезка',
+    'Cropped' => 'Обрезано',
     'Dashboard' => 'Панель',
     'Delete' => 'Удалить',
     'Delete this application?' => 'Удалить обращение?',
