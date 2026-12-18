@@ -33,6 +33,8 @@ $this->params['breadcrumbs'][] = $this->title;
             'multiple' => true,
             'acceptedFileTypes' => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
             'maxFileSize' => '2MB',
+            'crop' => true,
+            'cropInputName' => 'media-file_crop',
         ]) ?>
         <div class="mt-2">
             <?= Html::submitButton(Yii::t('app', 'Upload files'), ['class' => 'btn btn-primary']) ?>

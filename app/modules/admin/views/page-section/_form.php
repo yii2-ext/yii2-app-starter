@@ -57,6 +57,8 @@ $type = SectionTypes::get((int) $model->type);
                         'multiple' => false,
                         'acceptedFileTypes' => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
                         'maxFileSize' => '2MB',
+                        'crop' => true,
+                        'cropInputName' => Html::getInputName($model, 'imageUploadCrop'),
                     ]) ?>
             <?php elseif ($attribute->kind === SectionAttribute::KIND_IMAGES): ?>
                 <?= $form->field($model, 'imagesUpload')
@@ -68,6 +70,8 @@ $type = SectionTypes::get((int) $model->type);
                         'multiple' => true,
                         'acceptedFileTypes' => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
                         'maxFileSize' => '2MB',
+                        'crop' => true,
+                        'cropInputName' => Html::getInputName($model, 'imagesUploadCrop'),
                     ]) ?>
             <?php else: ?>
                 <?= $form->field($model, $fieldName)

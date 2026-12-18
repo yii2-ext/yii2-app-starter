@@ -27,47 +27,88 @@ class MediaStore
      */
     public static function store(UploadedFile $file, string|null $cropJson, int|null $createdBy): null|Media
     {
-        $limits = Yii::$app->params['uploads'];
-
         try {
             $encoded = EncodedFile::fromUploadedFiles([$file], $cropJson)[0];
 
-            self::assertLimits($encoded, $limits);
-
-            if (!in_array($encoded->getMimeType(), self::ALLOWED_MIMES, true)) {
-                throw new RuntimeException('The file type is not an accepted image type.');
-            }
-
-            $cropped = (new ImageCropper(
-                maxPixels: $limits['maxPixels'],
-                maxDimension: $limits['maxDimension'],
-                maxInputBytes: $limits['maxInputBytes'],
-            ))->crop($encoded);
-
-            $path = self::saveSharded($cropped);
-            $stored = Yii::getAlias($path);
-
-            $media = new Media();
-            $media->path = $path;
-            $media->name = $cropped->name;
-            $media->mime_type = $cropped->getMimeType();
-            $media->size = $cropped->getSize();
-            $dimensions = @getimagesize($stored);
-            $media->width = $dimensions === false ? null : $dimensions[0];
-            $media->height = $dimensions === false ? null : $dimensions[1];
-            $media->created_by = $createdBy;
-            $media->use_count = 0;
-
-            if (!$media->save(false)) {
-                throw new RuntimeException('The media record could not be saved.');
-            }
-
-            return $media;
+            return self::storeEncoded($encoded, Yii::$app->params['uploads'], $createdBy);
         } catch (InvalidArgumentException | RuntimeException $exception) {
             Yii::error($exception, __METHOD__);
 
             return null;
         }
+    }
+
+    /**
+     * Stores a batch of uploads from one FilePond input: the crop states are
+     * decoded in one pass, so they pair with the uploads by position, and each
+     * file then goes through the single-file pipeline. A crop input that does
+     * not match the uploads fails the whole batch; a single file that cannot be
+     * stored only counts as failed and the rest are still stored.
+     *
+     * @param list<UploadedFile> $files
+     * @return array{stored: list<Media>, failed: int}
+     * @throws InvalidArgumentException when the crop input does not match the uploads
+     */
+    public static function storeAll(array $files, string|null $cropJson, int|null $createdBy): array
+    {
+        $encodedFiles = EncodedFile::fromUploadedFiles($files, $cropJson);
+        $limits = Yii::$app->params['uploads'];
+        $stored = [];
+        $failed = 0;
+
+        foreach ($encodedFiles as $encoded) {
+            try {
+                $stored[] = self::storeEncoded($encoded, $limits, $createdBy);
+            } catch (InvalidArgumentException | RuntimeException $exception) {
+                $failed++;
+                Yii::error($exception, __METHOD__);
+            }
+        }
+
+        return ['stored' => $stored, 'failed' => $failed];
+    }
+
+    /**
+     * Runs the storage pipeline on one decoded upload: limits, mime allow-list,
+     * crop, sharded save, and the `media` row.
+     *
+     * @param array<string, mixed> $limits
+     * @throws InvalidArgumentException when the processing limits are not positive
+     * @throws RuntimeException when a limit is exceeded or the row cannot be saved
+     */
+    private static function storeEncoded(EncodedFile $encoded, array $limits, int|null $createdBy): Media
+    {
+        self::assertLimits($encoded, $limits);
+
+        if (!in_array($encoded->getMimeType(), self::ALLOWED_MIMES, true)) {
+            throw new RuntimeException('The file type is not an accepted image type.');
+        }
+
+        $cropped = (new ImageCropper(
+            maxPixels: $limits['maxPixels'],
+            maxDimension: $limits['maxDimension'],
+            maxInputBytes: $limits['maxInputBytes'],
+        ))->crop($encoded);
+
+        $path = self::saveSharded($cropped);
+        $storedPath = Yii::getAlias($path);
+
+        $media = new Media();
+        $media->path = $path;
+        $media->name = $cropped->name;
+        $media->mime_type = $cropped->getMimeType();
+        $media->size = $cropped->getSize();
+        $dimensions = @getimagesize($storedPath);
+        $media->width = $dimensions === false ? null : $dimensions[0];
+        $media->height = $dimensions === false ? null : $dimensions[1];
+        $media->created_by = $createdBy;
+        $media->use_count = 0;
+
+        if (!$media->save(false)) {
+            throw new RuntimeException('The media record could not be saved.');
+        }
+
+        return $media;
     }
 
     /**

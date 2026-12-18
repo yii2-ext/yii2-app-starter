@@ -49,6 +49,16 @@ class Section extends ActiveRecord
      */
     public array $imagesUpload = [];
 
+    /**
+     * @var string|null The crop state JSON posted for the single-image upload.
+     */
+    public null|string $imageUploadCrop = null;
+
+    /**
+     * @var string|null The crop state JSON posted for the multi-image uploads.
+     */
+    public null|string $imagesUploadCrop = null;
+
     public static function tableName(): string
     {
         return '{{%page_sections}}';
@@ -56,7 +66,7 @@ class Section extends ActiveRecord
 
     public function attributes(): array
     {
-        return array_merge(parent::attributes(), ['attributeValues', 'imageUpload', 'imagesUpload']);
+        return array_merge(parent::attributes(), ['attributeValues', 'imageUpload', 'imagesUpload', 'imageUploadCrop', 'imagesUploadCrop']);
     }
 
     public function rules(): array
@@ -86,6 +96,7 @@ class Section extends ActiveRecord
             }, 'skipOnEmpty' => false],
             array_merge([['imageUpload'], 'image'], $imageOptions),
             [['imagesUpload'], 'each', 'rule' => array_merge(['image'], $imageOptions)],
+            [['imageUploadCrop', 'imagesUploadCrop'], 'string'],
         ];
     }
 

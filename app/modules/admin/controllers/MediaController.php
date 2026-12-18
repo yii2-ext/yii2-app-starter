@@ -9,6 +9,7 @@ use app\modules\media\MediaAsset;
 use app\modules\media\MediaStore;
 use app\modules\media\PreviewService;
 use app\modules\user\models\User;
+use InvalidArgumentException;
 use RuntimeException;
 use Throwable;
 use Yii;
@@ -56,29 +57,30 @@ class MediaController extends AdminController
     }
 
     /**
-     * Stores every posted upload through the media store and reports the result.
+     * Stores every posted upload through the media store, applying the crop
+     * states the editor posted, and reports the result.
      */
     public function actionUpload(): Response
     {
         $identity = Yii::$app->user->identity;
         $createdBy = $identity instanceof User ? $identity->id : null;
-        $stored = 0;
-        $failed = false;
+        $cropPost = Yii::$app->request->post('media-file_crop');
+        $cropJson = is_string($cropPost) ? $cropPost : null;
 
-        foreach (UploadedFile::getInstancesByName('media-file') as $file) {
-            if (MediaStore::store($file, null, $createdBy) === null) {
-                $failed = true;
-                continue;
-            }
+        try {
+            $result = MediaStore::storeAll(UploadedFile::getInstancesByName('media-file'), $cropJson, $createdBy);
+        } catch (InvalidArgumentException | RuntimeException $exception) {
+            Yii::error($exception, __METHOD__);
+            Yii::$app->session->setFlash('error', Yii::t('app', 'Failed to process or save the image.'));
 
-            $stored++;
+            return $this->redirect(['index']);
         }
 
-        if ($stored > 0) {
+        if ($result['stored'] !== []) {
             Yii::$app->session->setFlash('success', Yii::t('app', 'File uploaded.'));
         }
 
-        if ($failed) {
+        if ($result['failed'] > 0) {
             Yii::$app->session->setFlash('error', Yii::t('app', 'Failed to process or save the image.'));
         }
 
