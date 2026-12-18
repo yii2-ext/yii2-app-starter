@@ -3,6 +3,7 @@
 use app\controllers\PagesDefaultController;
 use app\modules\admin\Module as AdminModule;
 use app\modules\guestbook\Module as GuestbookModule;
+use app\modules\media\Module as MediaModule;
 use app\modules\sections\Module as SectionsModule;
 use app\modules\user\Module;
 use yii\helpers\ArrayHelper;
@@ -147,6 +148,9 @@ $config = [
         ],
         'sections' => [
             'class' => SectionsModule::class,
+        ],
+        'media' => [
+            'class' => MediaModule::class,
         ],
     ],
     'params' => $params,

@@ -3,7 +3,11 @@
 namespace app\modules\admin\controllers;
 
 use app\modules\admin\models\Page;
+use app\modules\media\MediaAsset;
+use app\modules\media\MediaPicker;
+use app\modules\media\MediaSync;
 use app\modules\sections\Section;
+use app\modules\sections\SectionAttribute;
 use app\modules\sections\SectionImages;
 use app\modules\sections\SectionTypes;
 use RuntimeException;
@@ -70,6 +74,7 @@ class PageSectionController extends AdminController
                 $model->position = $this->nextPosition($page_id);
 
                 if ($model->validate() && SectionImages::apply($model) && $model->save()) {
+                    MediaSync::syncSection($model);
                     Yii::$app->session->setFlash('success', Yii::t('app', 'Section created.'));
 
                     return $this->redirect(['index', 'page_id' => $page->id]);
@@ -99,6 +104,7 @@ class PageSectionController extends AdminController
             $model->position = $position;
 
             if ($model->validate() && SectionImages::apply($model) && $model->save()) {
+                MediaSync::syncSection($model);
                 Yii::$app->session->setFlash('success', Yii::t('app', 'Section updated.'));
 
                 return $this->redirect(['index', 'page_id' => $pageId]);
@@ -113,7 +119,7 @@ class PageSectionController extends AdminController
         $model = $this->findModel($id);
         $pageId = (int) $model->page_id;
 
-        SectionImages::deleteFiles($model);
+        MediaSync::removeOwner(MediaAsset::OWNER_SECTION, $id);
         $model->delete();
 
         Yii::$app->session->setFlash('success', Yii::t('app', 'Section deleted.'));
@@ -132,8 +138,8 @@ class PageSectionController extends AdminController
     }
 
     /**
-     * Copies the section right after it, shifting the rest of the stack down. Image files
-     * are copied too, so both sections keep their own files.
+     * Copies the section right after it, shifting the rest of the stack down. The copy
+     * holds the same media ids, so both sections attach to the same files.
      */
     public function actionDuplicate(int $id): Response
     {
@@ -161,11 +167,11 @@ class PageSectionController extends AdminController
             $copy->position = (int) $model->position + 1;
             $copy->attributeValues = $model->attributeValues;
 
-            SectionImages::duplicateFiles($copy);
-
             if ($copy->save() === false) {
                 throw new RuntimeException('The section copy could not be saved.');
             }
+
+            MediaSync::syncSection($copy);
 
             $transaction->commit();
         } catch (Throwable $exception) {
@@ -191,8 +197,9 @@ class PageSectionController extends AdminController
     }
 
     /**
-     * Loads the posted form, keeps the stored image URLs the form does not post,
-     * and reads the uploads so validation sees UploadedFile instances.
+     * Loads the posted form, keeps the stored values the form does not post,
+     * and resolves the picker-managed image handles through the picker
+     * selection rules, so validation sees UploadedFile instances for uploads.
      */
     private function loadPost(Section $model): bool
     {
@@ -202,12 +209,46 @@ class PageSectionController extends AdminController
             return false;
         }
 
-        $model->attributeValues = array_merge($stored, $model->attributeValues);
+        $model->attributeValues = $this->resolvePickerSelections($stored, $model->attributeValues, (int) $model->type);
 
         $model->imageUpload = UploadedFile::getInstance($model, 'imageUpload');
         $model->imagesUpload = UploadedFile::getInstances($model, 'imagesUpload');
 
         return true;
+    }
+
+    /**
+     * Resolves the image handles the post carries through the picker selection
+     * rules; handles the post does not carry keep their stored value.
+     *
+     * @param array<array-key, mixed> $stored The values stored before the post.
+     * @param array<array-key, mixed> $posted The values the post loaded into the model.
+     * @return array<array-key, mixed>
+     */
+    private function resolvePickerSelections(array $stored, array $posted, int $type): array
+    {
+        $merged = array_merge($stored, $posted);
+        $sectionType = SectionTypes::get($type);
+
+        if ($sectionType === null) {
+            return $merged;
+        }
+
+        foreach ($sectionType->attributes as $attribute) {
+            $handle = $attribute->handle;
+
+            if (!array_key_exists($handle, $posted)) {
+                continue;
+            }
+
+            if ($attribute->kind === SectionAttribute::KIND_IMAGE) {
+                $merged[$handle] = MediaPicker::resolveSelection($stored[$handle] ?? null, $posted[$handle]);
+            } elseif ($attribute->kind === SectionAttribute::KIND_IMAGES) {
+                $merged[$handle] = MediaPicker::resolveList($stored[$handle] ?? null, $posted[$handle]);
+            }
+        }
+
+        return $merged;
     }
 
     /**

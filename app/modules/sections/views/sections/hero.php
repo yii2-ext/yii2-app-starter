@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
 
+use app\modules\media\Media;
 use app\modules\sections\Section;
 use yii\bootstrap5\Html;
 use yii2\ext\ui\widgets\Button;
@@ -9,7 +10,7 @@ use yii2\ext\ui\widgets\Button;
 /** @var list<Section> $sections */
 
 foreach ($sections as $section) {
-    $image = $section->textAttribute('image');
+    $image = Media::resolve($section->textAttribute('image'));
     $buttonLabel = $section->textAttribute('button_label');
     $buttonUrl = $section->textAttribute('button_url');
 

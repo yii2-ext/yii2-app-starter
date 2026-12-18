@@ -11,8 +11,11 @@
     "license": "BSD-3-Clause",
     "require": {
         "php": ">=8.3",
+        "imagine/imagine": "^1.6",
         "php-forge/foxy": "^0.2",
         "vlucas/phpdotenv": "^5.6",
+        "yii2-ext/rbac": "*@dev",
+        "yii2-ext/ui": "*@dev",
         "yii2-extensions/csv-export": "^0.2.0@dev",
         "yii2-extensions/filepond": "^0.3",
         "yii2-extensions/time-picker": "^2.0",
@@ -20,9 +23,7 @@
         "yiisoft/yii2-bootstrap5": "^22.0@dev",
         "yiisoft/yii2-jquery": "^1.0@dev",
         "yiisoft/yii2-symfonymailer": "^22@dev",
-        "zakharov-andrew/yii2-pages": "dev-main",
-        "yii2-ext/rbac": "*@dev",
-        "yii2-ext/ui": "*@dev"
+        "zakharov-andrew/yii2-pages": "dev-main"
     },
     "require-dev": {
         "llm/skills": "1.15.0",

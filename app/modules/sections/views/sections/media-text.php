@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
 
+use app\modules\media\Media;
 use app\modules\sections\Section;
 use yii\bootstrap5\Html;
 
@@ -8,7 +9,7 @@ use yii\bootstrap5\Html;
 /** @var list<Section> $sections */
 
 foreach ($sections as $section) {
-    $image = $section->textAttribute('image');
+    $image = Media::resolve($section->textAttribute('image'));
 
     echo Html::beginTag('div', ['class' => 'row align-items-center g-4 py-4']);
 

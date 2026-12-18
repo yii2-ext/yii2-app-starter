@@ -32,8 +32,8 @@ class Page extends Pages
             [
                 ['ogImageUpload'],
                 'image',
-                'extensions' => ['jpg', 'jpeg', 'png', 'webp'],
-                'mimeTypes' => ['image/jpeg', 'image/png', 'image/webp'],
+                'extensions' => ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+                'mimeTypes' => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
                 'maxSize' => 2000000,
             ],
             [['ogImageCrop'], 'string'],

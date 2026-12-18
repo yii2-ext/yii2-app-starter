@@ -62,8 +62,8 @@ class Section extends ActiveRecord
     public function rules(): array
     {
         $imageOptions = [
-            'extensions' => ['jpg', 'jpeg', 'png', 'webp'],
-            'mimeTypes' => ['image/jpeg', 'image/png', 'image/webp'],
+            'extensions' => ['jpg', 'jpeg', 'png', 'webp', 'gif'],
+            'mimeTypes' => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
             'maxSize' => 2000000,
         ];
 

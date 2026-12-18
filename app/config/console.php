@@ -16,6 +16,7 @@ $config = [
         '@bower' => '@vendor/bower-asset',
         '@npm'   => '@vendor/npm-asset',
         '@tests' => '@app/tests',
+        '@webroot' => dirname(__DIR__, 2) . '/public_html',
     ],
     'components' => [
         'cache' => [

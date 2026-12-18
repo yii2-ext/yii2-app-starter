@@ -56,6 +56,11 @@ $crumbs = $this->params['breadcrumbs'] ?? [];
                 <a href="/admin/page/index" class="<?= $controllerId === 'page' ? 'active' : '' ?>"<?= $controllerId === 'page' ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-file-earmark-text"></i><?= Html::encode(Yii::t('app', 'Pages')) ?>
                 </a>
+                <?php if (Yii::$app->user->can('media.manage')): ?>
+                    <a href="/admin/media/index" class="<?= $controllerId === 'media' ? 'active' : '' ?>"<?= $controllerId === 'media' ? ' aria-current="page"' : '' ?>>
+                        <i class="bi bi-images"></i><?= Html::encode(Yii::t('app', 'Media library')) ?>
+                    </a>
+                <?php endif; ?>
                 <a href="/admin/guestbook/index" class="<?= $controllerId === 'guestbook' ? 'active' : '' ?>"<?= $controllerId === 'guestbook' ? ' aria-current="page"' : '' ?>>
                     <i class="bi bi-inbox"></i><?= Html::encode(Yii::t('app', 'Applications')) ?>
                 </a>

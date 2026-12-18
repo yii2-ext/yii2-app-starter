@@ -4,6 +4,10 @@ namespace app\controllers;
 
 use app\helpers\OgImage;
 use app\modules\admin\models\Page;
+use app\modules\media\MediaAsset;
+use app\modules\media\MediaPicker;
+use app\modules\media\MediaSync;
+use app\modules\sections\Section;
 use Yii;
 use yii\filters\AccessControl;
 use yii\web\NotFoundHttpException;
@@ -13,8 +17,9 @@ use ZakharovAndrew\pages\controllers\DefaultController;
 
 /**
  * Front-end page CRUD. Extends the vendor pages controller but swaps the create and update
- * actions to the shared {@see Page} model so the Open Graph field is a FilePond upload,
- * consistent with the admin panel.
+ * actions to the shared {@see Page} model so the Open Graph field is a media picker,
+ * consistent with the admin panel, and swaps delete to clean the media attachments before
+ * the cascade takes the page's sections away.
  *
  * Viewing pages is public; the listing and the CRUD actions require the corresponding
  * RBAC permissions granted by the seeded roles.
@@ -75,13 +80,37 @@ class PagesDefaultController extends DefaultController
     }
 
     /**
-     * Loads the posted form and reads the Open Graph upload so validation sees an UploadedFile.
+     * Cleans the page's and its sections' media attachments before the vendor delete,
+     * because the section rows vanish with the page through the cascade; the files
+     * stay in the library.
+     */
+    public function actionDelete($id): Response
+    {
+        $pageId = (int) $id;
+
+        foreach (Section::findAll(['page_id' => $pageId]) as $section) {
+            MediaSync::removeOwner(MediaAsset::OWNER_SECTION, (int) $section->id);
+        }
+
+        MediaSync::removeOwner(MediaAsset::OWNER_PAGE, $pageId);
+
+        return parent::actionDelete($id);
+    }
+
+    /**
+     * Loads the posted form, resolves the picker-managed Open Graph column
+     * through the picker selection rules, and reads the Open Graph upload so
+     * validation sees an UploadedFile.
      */
     private function load(Page $model): bool
     {
+        $storedOgImage = $model->og_image;
+
         if (!$model->load(Yii::$app->request->post())) {
             return false;
         }
+
+        $model->og_image = MediaPicker::resolveSelection($storedOgImage, $model->og_image);
 
         $model->ogImageUpload = UploadedFile::getInstance($model, 'ogImageUpload');
 
@@ -89,7 +118,8 @@ class PagesDefaultController extends DefaultController
     }
 
     /**
-     * Fills the url from the title when left empty, processes the Open Graph upload, then saves.
+     * Fills the url from the title when left empty, processes the Open Graph upload, then saves
+     * the model and syncs its media attachment.
      */
     private function save(Page $model): bool
     {
@@ -97,11 +127,13 @@ class PagesDefaultController extends DefaultController
             $model->url = Page::translite(trim((string) $model->title));
         }
 
-        if (!$model->validate() || !OgImage::apply($model)) {
+        if (!$model->validate() || !OgImage::apply($model) || !$model->save()) {
             return false;
         }
 
-        return $model->save();
+        MediaSync::syncPage($model);
+
+        return true;
     }
 
     private function findPage(int $id): Page

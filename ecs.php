@@ -24,6 +24,7 @@ return $ecsConfigBuilder
         __DIR__ . '/app/modules/user/views',
         __DIR__ . '/app/modules/admin/views',
         __DIR__ . '/app/modules/guestbook/views',
+        __DIR__ . '/app/modules/media/views',
         __DIR__ . '/app/modules/sections/views',
         __DIR__ . '/app/mail',
         // Alphabetical member order breaks the reading order of a model: finders, then lifecycle, then helpers.

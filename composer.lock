@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "9e206ce17cc57d6a36d90076ae9a3cd1",
+    "content-hash": "ee38ffec52026628d13f214e4ee70ffd",
     "packages": [
         {
             "name": "cebe/markdown",
@@ -969,6 +969,69 @@
             ],
             "time": "2026-08-24T09:06:52+00:00",
             "published-time": "2026-08-24T09:06:56+00:00"
+        },
+        {
+            "name": "imagine/imagine",
+            "version": "1.6.0",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/php-imagine/Imagine.git",
+                "reference": "40241423867262806d770d39cf981b0c6f9b0655"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/php-imagine/Imagine/zipball/40241423867262806d770d39cf981b0c6f9b0655",
+                "reference": "40241423867262806d770d39cf981b0c6f9b0655",
+                "shasum": ""
+            },
+            "require": {
+                "php": ">=7.1"
+            },
+            "require-dev": {
+                "phpunit/phpunit": "^4.8 || ^5.7 || ^6.5 || ^7.5 || ^8.4 || ^9.3"
+            },
+            "suggest": {
+                "ext-exif": "to read EXIF metadata",
+                "ext-gd": "to use the GD implementation",
+                "ext-gmagick": "to use the Gmagick implementation",
+                "ext-imagick": "to use the Imagick implementation"
+            },
+            "type": "library",
+            "extra": {
+                "branch-alias": {
+                    "dev-develop": "1.x-dev"
+                }
+            },
+            "autoload": {
+                "psr-4": {
+                    "Imagine\\": "src/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Bulat Shakirzyanov",
+                    "email": "mallluhuct@gmail.com",
+                    "homepage": "http://avalanche123.com"
+                }
+            ],
+            "description": "Image processing for PHP",
+            "homepage": "http://imagine.readthedocs.org/",
+            "keywords": [
+                "drawing",
+                "graphics",
+                "image manipulation",
+                "image processing"
+            ],
+            "support": {
+                "issues": "https://github.com/php-imagine/Imagine/issues",
+                "source": "https://github.com/php-imagine/Imagine/tree/1.6.0"
+            },
+            "time": "2026-12-15T21:08:50+00:00",
+            "published-time": "2026-12-15T21:15:23+00:00"
         },
         {
             "name": "justinrainbow/json-schema",
@@ -3989,7 +4052,7 @@
             "dist": {
                 "type": "path",
                 "url": "../yii2-ext-rbac",
-                "reference": "fb42a8dc856b9328bd326066baa41e0232bce289"
+                "reference": "efddb063876270742018ea862bef2edf59dd6f04"
             },
             "require": {
                 "php": ">=8.3",
@@ -4085,7 +4148,7 @@
             "dist": {
                 "type": "path",
                 "url": "../yii2-ext-ui",
-                "reference": "b518c6d1f69124060161419b10ff86b1af8c6b70"
+                "reference": "8f7a60778dd87ecbc2fdd15b510a675da69ebb17"
             },
             "require": {
                 "ext-mbstring": "*",

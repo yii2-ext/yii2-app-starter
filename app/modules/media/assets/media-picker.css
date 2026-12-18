@@ -1,0 +1,107 @@
+/* MediaPicker: selection chips beside the upload field and the library grid
+   inside the Choose-from-library modal. Bootstrap utilities cover the layout;
+   these rules cover the pieces they do not. */
+
+.media-picker-chip {
+    align-items: center;
+    background: var(--bs-tertiary-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    display: inline-flex;
+    gap: 0.5rem;
+    padding: 0.25rem 0.5rem;
+}
+
+.media-picker-chip-thumb {
+    border-radius: calc(var(--bs-border-radius) - 2px);
+    height: 48px;
+    object-fit: cover;
+    width: 64px;
+}
+
+.media-picker-chip-icon {
+    color: var(--bs-secondary-color);
+    font-size: 1.5rem;
+}
+
+.media-picker-chip-name {
+    max-width: 12rem;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.media-picker-chip-remove {
+    background: none;
+    border: 0;
+    color: var(--bs-secondary-color);
+    line-height: 1;
+    padding: 0;
+}
+
+.media-picker-chip-remove:hover {
+    color: var(--bs-danger);
+}
+
+.media-picker-grid {
+    display: grid;
+    gap: 0.75rem;
+    grid-template-columns: repeat(auto-fill, minmax(9rem, 1fr));
+}
+
+.media-picker-item {
+    align-items: center;
+    background: var(--bs-body-bg);
+    border: 1px solid var(--bs-border-color);
+    border-radius: var(--bs-border-radius);
+    color: inherit;
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem;
+    text-align: center;
+}
+
+.media-picker-item:hover {
+    border-color: var(--bs-primary);
+}
+
+.media-picker-item.selected {
+    border-color: var(--bs-primary);
+    box-shadow: 0 0 0 0.2rem var(--bs-primary-bg-subtle);
+}
+
+.media-picker-thumb {
+    aspect-ratio: 4 / 3;
+    border-radius: calc(var(--bs-border-radius) - 2px);
+    object-fit: cover;
+    width: 100%;
+}
+
+.media-picker-icon {
+    align-items: center;
+    aspect-ratio: 4 / 3;
+    color: var(--bs-secondary-color);
+    display: flex;
+    font-size: 2rem;
+    justify-content: center;
+    width: 100%;
+}
+
+.media-picker-item-name {
+    font-size: 0.875rem;
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+.media-picker-item-state {
+    color: var(--bs-secondary-color);
+    font-size: 0.75rem;
+}
+
+.media-picker-item.selected .media-picker-item-state {
+    color: var(--bs-primary);
+}

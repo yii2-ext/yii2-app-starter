@@ -26,6 +26,7 @@ return static function (RectorConfig $rectorConfig): void {
         __DIR__ . '/app/modules/user/views',
         __DIR__ . '/app/modules/admin/views',
         __DIR__ . '/app/modules/guestbook/views',
+        __DIR__ . '/app/modules/media/views',
         __DIR__ . '/app/modules/sections/views',
         __DIR__ . '/app/mail',
     ]);

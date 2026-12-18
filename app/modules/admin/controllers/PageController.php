@@ -4,6 +4,10 @@ namespace app\modules\admin\controllers;
 
 use app\helpers\OgImage;
 use app\modules\admin\models\Page;
+use app\modules\media\MediaAsset;
+use app\modules\media\MediaPicker;
+use app\modules\media\MediaSync;
+use app\modules\sections\Section;
 use Yii;
 use yii\filters\VerbFilter;
 use yii\web\NotFoundHttpException;
@@ -67,6 +71,7 @@ class PageController extends AdminController
 
     public function actionDelete(int $id): Response
     {
+        $this->removeMediaReferences($id);
         $this->findModel($id)->delete();
         Yii::$app->session->setFlash('success', Yii::t('app', 'Page deleted.'));
 
@@ -74,14 +79,20 @@ class PageController extends AdminController
     }
 
     /**
-     * Loads the posted form and replaces the kept-entry string of the Open Graph
-     * field with the actual upload, so validation sees an UploadedFile or null.
+     * Loads the posted form, resolves the picker-managed Open Graph column
+     * through the picker selection rules, and replaces the kept-entry string
+     * of the Open Graph field with the actual upload, so validation sees an
+     * UploadedFile or null.
      */
     private function loadPost(Page $model): bool
     {
+        $storedOgImage = $model->og_image;
+
         if (!$model->load(Yii::$app->request->post())) {
             return false;
         }
+
+        $model->og_image = MediaPicker::resolveSelection($storedOgImage, $model->og_image);
 
         $model->ogImageUpload = UploadedFile::getInstance($model, 'ogImageUpload');
 
@@ -90,7 +101,7 @@ class PageController extends AdminController
 
     /**
      * Fills the url from the title when it is left empty, processes the Open Graph
-     * upload, then saves the model.
+     * upload, then saves the model and syncs its media attachment.
      */
     private function save(Page $model): bool
     {
@@ -98,11 +109,26 @@ class PageController extends AdminController
             $model->url = Page::translite(trim((string) $model->title));
         }
 
-        if (!$model->validate() || !OgImage::apply($model)) {
+        if (!$model->validate() || !OgImage::apply($model) || !$model->save()) {
             return false;
         }
 
-        return $model->save();
+        MediaSync::syncPage($model);
+
+        return true;
+    }
+
+    /**
+     * Removes the page's and its sections' media attachment rows before the cascade
+     * delete takes the section rows away; the files stay in the library.
+     */
+    private function removeMediaReferences(int $pageId): void
+    {
+        foreach (Section::findAll(['page_id' => $pageId]) as $section) {
+            MediaSync::removeOwner(MediaAsset::OWNER_SECTION, (int) $section->id);
+        }
+
+        MediaSync::removeOwner(MediaAsset::OWNER_PAGE, $pageId);
     }
 
     private function findModel(int $id): Page

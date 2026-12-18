@@ -3,6 +3,7 @@
 /** @var yii\web\View $this */
 /** @var ZakharovAndrew\pages\models\Pages $model */
 
+use app\modules\media\Media;
 use app\modules\user\models\User;
 use yii\bootstrap5\Html;
 use ZakharovAndrew\pages\Module;
@@ -17,6 +18,16 @@ if (!empty($model->meta_keywords)) {
 }
 $this->registerMetaTag(['name' => 'og:title', 'content' => $this->title]);
 $this->registerMetaTag(['name' => 'og:type', 'content' => 'article']);
+
+$ogImage = Media::resolve($model->og_image, preview: false);
+if ($ogImage !== '') {
+    $this->registerMetaTag([
+        'name' => 'og:image',
+        'content' => str_starts_with($ogImage, '/')
+            ? Yii::$app->request->getHostInfo() . $ogImage
+            : $ogImage,
+    ]);
+}
 
 Yii::$app->view->registerLinkTag([
     'rel' => 'canonical',

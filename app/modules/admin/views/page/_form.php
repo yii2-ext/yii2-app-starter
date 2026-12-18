@@ -1,15 +1,13 @@
 <?php declare(strict_types=1);
 
 use app\modules\admin\models\Page;
+use app\modules\media\MediaPicker;
 use yii\bootstrap5\ActiveForm;
 use yii\bootstrap5\Html;
-use yii2\extensions\filepond\FilePond;
 
 /** @var yii\web\View $this */
 /** @var Page $model */
 /** @var yii\widgets\ActiveForm $form */
-
-$ogImage = $model->og_image !== null && $model->og_image !== '' ? $model->og_image : null;
 ?>
 
 <div class="page-form">
@@ -53,24 +51,20 @@ $ogImage = $model->og_image !== null && $model->og_image !== '' ? $model->og_ima
             <?= $form->field($model, 'meta_keywords')->textInput(['maxlength' => 255]) ?>
             <?= $form->field($model, 'og_title')->textInput(['maxlength' => 200]) ?>
             <?= $form->field($model, 'og_description')->textInput(['maxlength' => 200]) ?>
-            <?php if ($ogImage !== null): ?>
-                <div class="mb-3">
-                    <div class="text-body-secondary small mb-1"><?= Html::encode(Yii::t('app', 'Current image')) ?></div>
-                    <?= Html::img($ogImage, [
-                        'alt' => basename((string) $ogImage),
-                        'class' => 'border rounded',
-                        'style' => 'max-width:240px;max-height:132px;object-fit:cover',
-                    ]) ?>
-                </div>
-            <?php endif; ?>
-            <?= $form->field($model, 'ogImageUpload')->widget(FilePond::class, [
-                'acceptedFileTypes' => ['image/jpeg', 'image/png', 'image/webp'],
-                'maxFileSize' => '2MB',
-                'crop' => true,
-                'cropAspectRatio' => '1.91:1',
-                'cropper' => ['aspectRatios' => ['1.91:1', '1:1', '16:9']],
-                'cropInputName' => Html::getInputName($model, 'ogImageCrop'),
-            ]) ?>
+            <?= $form->field($model, 'ogImageUpload')
+                ->label(false)
+                ->widget(MediaPicker::class, [
+                    'label' => Yii::t('app', 'Social media image (OpenGraph)'),
+                    'selectionName' => Html::getInputName($model, 'og_image'),
+                    'selection' => is_string($model->og_image) ? [$model->og_image] : [],
+                    'multiple' => false,
+                    'acceptedFileTypes' => ['image/jpeg', 'image/png', 'image/webp', 'image/gif'],
+                    'maxFileSize' => '2MB',
+                    'crop' => true,
+                    'cropAspectRatio' => '1.91:1',
+                    'cropper' => ['aspectRatios' => ['1.91:1', '1:1', '16:9']],
+                    'cropInputName' => Html::getInputName($model, 'ogImageCrop'),
+                ]) ?>
         </div>
     </div>
 

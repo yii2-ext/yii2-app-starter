@@ -1,5 +1,6 @@
 <?php declare(strict_types=1);
 
+use app\modules\media\Media;
 use app\modules\sections\Section;
 use yii\bootstrap5\Carousel;
 use yii\bootstrap5\Html;
@@ -15,8 +16,13 @@ foreach ($sections as $section) {
     }
 
     foreach ($section->listAttribute('images') as $src) {
+        $url = Media::resolve($src);
+        if ($url === '') {
+            continue;
+        }
+
         $items[] = [
-            'content' => Html::img($src, ['class' => 'd-block w-100', 'alt' => Html::encode($section->name)]),
+            'content' => Html::img($url, ['class' => 'd-block w-100', 'alt' => Html::encode($section->name)]),
         ];
     }
 }
