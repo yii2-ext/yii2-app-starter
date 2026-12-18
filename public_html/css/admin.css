@@ -34,7 +34,6 @@ body.admin-layout {
     gap: 0.7rem;
     padding: 0.9rem 1.25rem;
     min-height: var(--admin-topbar-height);
-    border-bottom: 1px solid var(--admin-line);
 }
 
 .admin-brand-tile {
